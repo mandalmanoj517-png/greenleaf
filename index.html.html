@@ -1,0 +1,3042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenleaf Grocery — Freshness at Your Doorstep</title>
+<link id="siteFavicon" rel="icon" type="image/png" href="file_00000000a87c8211a6afe7bd259f84a2.png">
+
+<style>
+:root{
+  --green-dark:#115c31;
+  --green-main:#197a3e;
+  --green-leaf:#5eb01e;
+  --green-soft:#e8f6ed;
+  --orange-accent:#f37a12;
+  --orange-soft:#fff2e5;
+  --bg-page:#f2f8f4;
+  --text-dark:#1b2c21;
+  --text-muted:#576b5e;
+  --border-soft:#dcece2;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,#e2f4e8 0%,var(--bg-page) 45%,#eef6f1 100%);
+  color:var(--text-dark);
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  min-height:100vh;
+}
+
+/* TOP PROMO STRIP */
+.promo-strip{
+  background:linear-gradient(90deg,#104e29 0%,#197a3e 50%,#f37a12 100%);
+  color:white;
+  text-align:center;
+  padding:7px 14px;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:0.2px;
+}
+
+/* EYE-CATCHING HEADER WITH LOGO */
+header{
+  background:linear-gradient(135deg,#0f572d 0%,#18783e 58%,#228e4b 100%);
+  color:white;
+  padding:18px 20px 22px;
+  box-shadow:0 6px 22px rgba(15,87,45,0.22);
+  border-bottom:4px solid var(--orange-accent);
+}
+.header-inner{
+  max-width:1040px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.brand-lockup{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.site-logo-wrap{
+  background:white;
+  padding:7px 14px;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.2);
+  border:2px solid rgba(243,122,18,0.45);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.site-logo{
+  height:70px;
+  width:auto;
+  max-width:195px;
+  object-fit:contain;
+  display:block;
+}
+.header-copy h1{
+  margin:0 0 4px;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:0.2px;
+}
+.header-copy p{
+  margin:0;
+  opacity:0.95;
+  font-size:14px;
+}
+.header-pill{
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.28);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* STICKY PILL NAVIGATION */
+nav{
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  padding:10px 14px;
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  flex-wrap:wrap;
+  box-shadow:0 4px 16px rgba(17,58,34,0.08);
+  border-bottom:1px solid var(--border-soft);
+  position:sticky;
+  top:0;
+  z-index:25;
+}
+nav button{
+  border-radius:999px;
+  padding:8px 15px;
+  font-size:13.5px;
+}
+
+main{
+  max-width:1040px;
+  margin:22px auto 36px;
+  padding:0 14px;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:10px 15px;
+  background:linear-gradient(135deg,#197a3e 0%,#125e2f 100%);
+  color:white;
+  cursor:pointer;
+  margin:3px;
+  font-size:14px;
+  font-weight:600;
+  transition:transform 0.14s ease,box-shadow 0.16s ease,filter 0.15s ease;
+}
+button:hover{
+  filter:brightness(1.06);
+  transform:translateY(-1px);
+  box-shadow:0 5px 12px rgba(18,94,47,0.24);
+}
+button:active{transform:translateY(0)}
+button:disabled{
+  background:#a5b4aa;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+  filter:none;
+}
+button.secondary{
+  background:linear-gradient(135deg,#2c6382 0%,#1f4961 100%);
+}
+button.accent{
+  background:linear-gradient(135deg,#f58216 0%,#d96504 100%);
+}
+button.ghost-pill{
+  background:white;
+  color:var(--green-dark);
+  border:1.5px solid #b9d9c5;
+  box-shadow:none;
+}
+button.ghost-pill:hover{
+  background:var(--green-soft);
+  border-color:var(--green-main);
+}
+button.active-pill{
+  background:linear-gradient(135deg,#197a3e 0%,#10562b 100%);
+  color:white;
+  border:1.5px solid #197a3e;
+  box-shadow:0 4px 10px rgba(25,122,62,0.22);
+}
+
+input,textarea,select{
+  padding:11px 14px;
+  margin:6px 0;
+  border:1.5px solid #c6dacd;
+  border-radius:10px;
+  width:100%;
+  max-width:440px;
+  display:block;
+  font-size:14px;
+  background:#fff;
+  color:var(--text-dark);
+  transition:border-color 0.15s ease,box-shadow 0.15s ease;
+}
+input[type="file"]{
+  padding:8px 10px;
+  background:#f7fbf8;
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;
+  border-color:var(--green-main);
+  box-shadow:0 0 0 4px rgba(25,122,62,0.14);
+}
+
+/* 5KM DELIVERY RADIUS & PIN CODE + GOOGLE MAPS BOX */
+.radius-banner{
+  background:#eef8f2;
+  border:1px solid #b8dec7;
+  border-radius:10px;
+  padding:8px 12px;
+  margin-bottom:10px;
+  font-size:12.5px;
+  color:#115c31;
+  font-weight:600;
+}
+/* PIN CODE & GOOGLE MAPS DELIVERY BOX */
+.delivery-map-box{
+  background:#f6fbf8;
+  border:1.5px solid #cce3d5;
+  border-radius:14px;
+  padding:14px;
+  max-width:460px;
+  margin:10px 0 14px;
+}
+.delivery-map-box label.box-title{
+  display:block;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--green-dark);
+  margin-bottom:6px;
+}
+.map-btn-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+.map-btn-row button{
+  margin:0;
+  font-size:13px;
+  padding:9px 13px;
+}
+.gmap-link-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 13px;
+  border-radius:10px;
+  background:#ffffff;
+  color:#135b31;
+  border:1.5px solid #9ec7ae;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  transition:background 0.15s ease,border-color 0.15s ease;
+}
+.gmap-link-btn:hover{
+  background:#e8f6ed;
+  border-color:#197a3e;
+}
+.pin-status-badge{
+  margin-top:8px;
+  padding:8px 11px;
+  border-radius:10px;
+  font-size:12.5px;
+  line-height:1.45;
+  background:#ffffff;
+  border:1px solid #d5e8dc;
+  color:var(--text-muted);
+}
+.pin-status-badge.ok{
+  background:#e8f6ed;
+  border-color:#9ed0b0;
+  color:#135b31;
+  font-weight:600;
+}
+.pin-status-badge.warn{
+  background:#fff8eb;
+  border-color:#f3d19e;
+  color:#9c5900;
+  font-weight:600;
+}
+.pin-status-badge.err{
+  background:#fdeaea;
+  border-color:#f5c2c2;
+  color:#a82020;
+  font-weight:600;
+}
+.map-picker-wrap{
+  margin-top:10px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid #c6dacd;
+  background:#eaf4ee;
+}
+
+.map-picker-wrap iframe{
+  width:100%;
+  height:215px;
+  border:0;
+  display:block;
+}
+.order-map-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin:4px 0 8px;
+  padding:6px 11px;
+  border-radius:8px;
+  background:#e8f6ed;
+  border:1px solid #b5dcc4;
+  color:#115c31;
+  font-weight:700;
+  font-size:13px;
+  text-decoration:none;
+}
+.order-map-link:hover{
+  background:#d6efe0;
+}
+
+.img-upload-box{
+  background:#f6fbf8;
+  border:1px dashed #9ec7ae;
+  border-radius:12px;
+  padding:12px 14px;
+  max-width:440px;
+  margin:8px 0 12px;
+}
+.img-upload-box label.upload-title{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--green-dark);
+  margin-bottom:4px;
+}
+#productImagePreview{
+  display:none;
+  width:136px;
+  height:102px;
+  object-fit:cover;
+  border-radius:10px;
+  border:1.5px solid #c6dacd;
+  margin-top:8px;
+  background:#fff;
+}
+
+/* SHOP HERO & TOOLBAR */
+.shop-hero{
+  background:linear-gradient(120deg,#ffffff 0%,#e9f7ee 68%,#fff2e4 100%);
+  border:1px solid var(--border-soft);
+  border-radius:18px;
+  padding:18px 22px;
+  margin-bottom:16px;
+  box-shadow:0 6px 20px rgba(18,58,34,0.06);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.shop-hero h2{
+  margin:0 0 4px;
+  font-size:22px;
+  color:var(--green-dark);
+}
+.shop-hero p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--text-muted);
+}
+.hero-tag{
+  background:var(--orange-soft);
+  color:#b85200;
+  border:1px solid #ffd5ab;
+  padding:7px 13px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:700;
+}
+
+.shop-toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.shop-toolbar input{
+  margin:0;
+  flex:1 1 260px;
+  max-width:460px;
+  border-radius:999px;
+  padding:11px 18px;
+}
+
+.panel{
+  background:white;
+  padding:22px;
+  margin:14px 0;
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(20,56,34,0.06);
+  border:1px solid var(--border-soft);
+}
+.hidden{display:none}
+
+/* PRODUCT GRID & EYE-CATCHING CARDS */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:16px;
+}
+.product{
+  background:white;
+  padding:14px;
+  border-radius:16px;
+  box-shadow:0 6px 18px rgba(20,56,34,0.07);
+  border:1px solid #e1efe6;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform 0.2s ease,box-shadow 0.2s ease,border-color 0.2s ease;
+  position:relative;
+  overflow:hidden;
+}
+.product:hover{
+  transform:translateY(-5px);
+  box-shadow:0 14px 26px rgba(18,74,40,0.13);
+  border-color:#b8dec7;
+}
+.product img{
+  width:100%;
+  height:136px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:10px;
+  background:#f1f7f3;
+}
+.product-placeholder{
+  width:100%;
+  height:112px;
+  border-radius:12px;
+  margin-bottom:10px;
+  background:linear-gradient(135deg,#e7f6ec 0%,#f6fbf7 60%,#fff1e3 100%);
+  border:1px dashed #c2e0cd;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  color:var(--green-dark);
+}
+.product-placeholder .ph-icon{font-size:28px;line-height:1}
+.product-placeholder .ph-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)}
+
+.product-meta-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:4px;
+}
+.product h3{
+  margin:4px 0 6px;
+  font-size:17px;
+  color:#18291e;
+  text-transform:capitalize;
+}
+.price{
+  font-size:20px;
+  font-weight:800;
+  color:var(--green-dark);
+  margin:4px 0;
+}
+.stock-text{
+  font-size:12.5px;
+  font-weight:600;
+  margin:4px 0 10px;
+}
+.stock-ok{color:#1b733e}
+.stock-low{color:#c96500}
+.stock-out{color:#b52b2b}
+
+.product .add-btn{
+  width:100%;
+  margin:0;
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+.cat-tag{
+  display:inline-block;
+  background:var(--green-soft);
+  color:var(--green-dark);
+  border:1px solid #cce7d6;
+  font-size:11px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+}
+.cat-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:10px 0 16px;
+}
+.cat-bar button{
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:13px;
+}
+
+.danger{background:linear-gradient(135deg,#c93434 0%,#9e2121 100%)}
+.small{font-size:13px;color:var(--text-muted)}
+.error-box{background:#fde2e2;color:#8d1f1f;padding:12px;border-radius:10px;margin-top:8px;font-size:13px;word-break:break-all}
+.badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#e1f3e8;color:#176b3a}
+.badge.cancelled{background:#fde2e2;color:#b52b2b}
+.badge.delivered{background:#d4edda;color:#155724}
+.user-bar{background:#dff2e6;padding:8px 14px;text-align:center;font-size:13px;font-weight:600;color:#125930;border-bottom:1px solid #c2e3ce}
+.tab-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tracker-steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tracker-step{padding:5px 11px;border-radius:999px;font-size:12px;background:#eef2ef;color:#666}
+.tracker-step.done{background:#197a3e;color:white;font-weight:700}
+.tracker-step.cancelled{background:#b52b2b;color:white;font-weight:700}
+.delivery-note{background:#eef8f2;border-left:4px solid var(--green-main);padding:10px 14px;margin:10px 0;border-radius:8px;font-size:13px;color:var(--green-dark)}
+.summary-box{background:#f7fbf8;border:1px solid #d6eadc;padding:14px;border-radius:12px;margin:12px 0;max-width:460px}
+.summary-box p{margin:6px 0;display:flex;justify-content:space-between}
+.summary-box .grand-total{font-size:18px;font-weight:800;color:var(--green-dark);border-top:1px solid #cde4d5;padding-top:8px;margin-top:8px}
+
+.section-brand-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.inline-logo{height:42px;width:auto;max-width:125px;object-fit:contain;background:#fff;padding:4px 8px;border-radius:8px;border:1px solid #dcebe2}
+
+/* ADMIN SALES STATS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:10px}
+.stat-card{background:#f4faf6;border:1px solid #cde4d5;border-radius:12px;padding:14px;text-align:center}
+.stat-card.warn{background:#fff8eb;border-color:#f3d19e}
+.stat-card.danger-card{background:#fdf2f2;border-color:#f5c2c2}
+.stat-value{font-size:22px;font-weight:800;color:#176b3a;margin:4px 0}
+.stat-card.warn .stat-value{color:#a86400}
+.stat-card.danger-card .stat-value{color:#b52b2b}
+.stat-label{font-size:12px;color:#555;font-weight:700;text-transform:uppercase}
+
+/* PRINTABLE BILL STYLES */
+#printBillArea{display:none}
+.bill-box{max-width:520px;margin:0 auto;background:white;padding:22px;border:1px solid #ccc;border-radius:10px;color:#1f2d23}
+.bill-header{text-align:center;border-bottom:2px dashed #176b3a;padding-bottom:12px;margin-bottom:14px}
+.bill-logo{height:60px;width:auto;max-width:170px;object-fit:contain;margin:0 auto 6px;display:block}
+.bill-header h2{margin:0 0 4px;color:#176b3a}
+.bill-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.bill-table th,.bill-table td{border-bottom:1px solid #e2e8e4;padding:8px 6px;text-align:left}
+.bill-table th:last-child,.bill-table td:last-child{text-align:right}
+.bill-totals p{margin:6px 0;display:flex;justify-content:space-between;font-size:14px}
+.bill-totals .bill-grand{font-size:17px;font-weight:bold;color:#176b3a;border-top:1px solid #bbb;padding-top:8px;margin-top:8px}
+
+@media print{
+  body{background:white}
+  .promo-strip,header,nav,#userStatusBar,main{display:none !important}
+  #printBillArea{display:block !important;padding:10px}
+  .bill-box{max-width:100%;border:none;box-shadow:none;padding:0}
+}
+
+/* EXTRA EYE-CATCHING POLISH */
+.header-pill{
+  background:linear-gradient(135deg,#fff3e4 0%,#ffe1bf 100%);
+  color:#8f3e00;
+  border:1px solid #ffc78a;
+  font-weight:800;
+  box-shadow:0 4px 12px rgba(0,0,0,0.14);
+}
+.shop-hero{
+  position:relative;
+  overflow:hidden;
+}
+.shop-hero::after{
+  content:"FRESH DAILY";
+  position:absolute;
+  right:-28px;
+  top:14px;
+  transform:rotate(24deg);
+  background:rgba(25,122,62,0.08);
+  color:#115c31;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.8px;
+  padding:4px 36px;
+  pointer-events:none;
+}
+.hero-tag{
+  box-shadow:0 4px 12px rgba(243,122,18,0.16);
+}
+.product{
+  border-top:3px solid #228e4b;
+}
+.product::before{
+  content:"FARM FRESH";
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:rgba(17,92,49,0.88);
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.7px;
+  padding:3px 8px;
+  border-radius:999px;
+  z-index:2;
+}
+.product .add-btn{
+  background:linear-gradient(135deg,#f58216 0%,#d96504 100%);
+  box-shadow:0 4px 10px rgba(217,101,4,0.22);
+}
+.product .add-btn:hover{
+  box-shadow:0 6px 14px rgba(217,101,4,0.32);
+}
+.site-footer{
+  margin-top:36px;
+  background:linear-gradient(135deg,#0f572d 0%,#156736 100%);
+  color:#e8f6ed;
+  padding:18px 20px;
+  text-align:center;
+  font-size:13px;
+  border-top:3px solid var(--orange-accent);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="promo-strip">
+  &#127807; Farm-Fresh Groceries &bull; Free Delivery on orders &#8377;500+ &bull; Cash on Delivery Available
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-lockup">
+      <div class="site-logo-wrap" id="headerLogoWrap"></div>
+      <div class="header-copy">
+        <h1>Greenleaf Grocery</h1>
+        <p>Freshness at your doorstep &#128666; Free delivery on orders &#8377;500 and above</p>
+      </div>
+    </div>
+    <div class="header-pill">&#9989; Live Stock &amp; Real-Time Tracking</div>
+  </div>
+</header>
+
+<div id="userStatusBar" class="user-bar hidden"></div>
+
+<nav>
+  <button onclick="showShop()">Shop</button>
+  <button onclick="showCart()">My Cart (<span id="cartCount">0</span>)</button>
+  <button id="myOrdersBtn" class="hidden" onclick="showMyOrders()">My Orders</button>
+  <button onclick="showTrackOrder()">Track Order</button>
+  <button id="customerLoginBtn" class="secondary" onclick="showCustomerAuth()">Customer Login</button>
+  <button id="adminLoginBtn" onclick="showAdminLogin()">Admin Login</button>
+  <button id="adminPanelBtn" class="hidden" onclick="showAdminPanel()">Admin Dashboard</button>
+  <button id="logoutBtn" class="danger hidden" onclick="logoutUser()">Logout</button>
+</nav>
+
+<main>
+
+  <!-- SHOP SECTION -->
+  <section id="shop">
+    <div class="shop-hero">
+      <div>
+        <h2>Fresh Grocery Products</h2>
+        <p>Daily essentials, fresh produce aur pantry items seedha aapke ghar tak.</p>
+      </div>
+      <div class="hero-tag">&#128176; &#8377;20 Delivery &bull; FREE above &#8377;500</div>
+    </div>
+
+    <div class="shop-toolbar">
+      <input id="searchInput" placeholder="Search grocery items (e.g. apple, orange, milk)..." oninput="renderProducts()">
+      <button id="inStockToggleBtn" class="ghost-pill" onclick="toggleInStockFilter()">In Stock Only: OFF</button>
+    </div>
+
+    <div id="categoryFilterBar" class="cat-bar"></div>
+    <div id="products" class="product-grid">Loading Products...</div>
+  </section>
+
+  <!-- CART SECTION -->
+  <section id="cart" class="hidden">
+    <div class="panel">
+      <h2>My Shopping Cart</h2>
+      <div id="cartItems"></div>
+      <div id="cartDeliveryNote" class="delivery-note hidden"></div>
+      <div id="cartSummary" class="summary-box"></div>
+      <button onclick="showCheckout()">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <!-- CHECKOUT SECTION -->
+  <section id="checkout" class="hidden">
+    <div class="panel">
+      <h2>Delivery Details</h2>
+      <p id="checkoutLoginHint" class="small"></p>
+      <input id="customerName" placeholder="Your full name">
+      <input id="customerMobile" placeholder="10-digit mobile number" maxlength="10">
+
+      <div class="delivery-map-box">
+        <div class="radius-banner" id="deliveryRadiusInfo">
+          &#128666; Delivery Radius: <b>5 km</b> from Greenleaf Grocery Store
+        </div>
+        <label class="box-title">Direct Customer GPS Location (Bina Pin Code Ke)</label>
+
+        <div class="map-btn-row">
+          <button type="button" id="detectLocationBtn" onclick="detectCustomerLocation()">
+            &#128205; Get My Live Location
+          </button>
+          <a id="checkoutGmapLink" class="gmap-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+            &#128506; Open in Google Maps
+          </a>
+        </div>
+
+        <div id="pinLocationStatus" class="pin-status-badge ok">
+          &#128205; <b>Get My Live Location</b> par click karein — aapki live location, map aur store se distance seedha update ho jayegi.
+        </div>
+
+        <div class="map-picker-wrap">
+          <iframe id="checkoutMapFrame" title="Customer Live Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=India&z=5&output=embed"></iframe>
+        </div>
+
+        <textarea id="customerAddress" rows="3" placeholder="House / Flat No., Landmark ya extra address details (optional agar GPS address aa gaya hai)" oninput="handleAddressChange()" style="margin-top:10px;"></textarea>
+
+        <input type="hidden" id="customerPincode" value="">
+        <input type="hidden" id="deliveryLat">
+        <input type="hidden" id="deliveryLng">
+        <input type="hidden" id="deliveryMapUrl">
+        <input type="hidden" id="deliveryAreaInfo">
+        <input type="hidden" id="deliveryDistanceKm">
+        <input type="hidden" id="deliveryWithinRadius" value="unknown">
+      </div></div>
+
+      <p><b>Payment Method: Cash on Delivery (COD)</b></p>
+      <div id="checkoutSummary" class="summary-box"></div>
+      <button id="placeOrderBtn" onclick="placeOrder()">Place Order</button>
+      <p id="checkoutMessage" class="small"></p>
+    </div>
+  </section>
+
+  <!-- ORDER CONFIRMATION SECTION -->
+  <section id="orderSuccess" class="hidden">
+    <div class="panel">
+      <div id="orderSuccessLogo" class="section-brand-row"></div>
+      <h2>Order Confirmation</h2>
+      <div id="orderConfirmation"></div>
+      <button id="printConfirmedBillBtn" class="secondary" onclick="printConfirmedOrder()">Print Bill</button>
+      <button onclick="showShop()">Continue Shopping</button>
+      <button id="viewMyOrdersAfterPlace" class="secondary hidden" onclick="showMyOrders()">View My Orders</button>
+    </div>
+  </section>
+
+  <!-- CUSTOMER MY ORDERS SECTION -->
+  <section id="myOrders" class="hidden">
+    <div class="panel">
+      <h2>My Orders &amp; Live Status</h2>
+      <p class="small">Live status updates active hain (kisi bhi status change par screen apne aap update hogi).</p>
+      <div id="orderStatusFilterBar" class="cat-bar"></div>
+      <button class="secondary" onclick="refreshCustomerOrders()">Refresh Now</button>
+      <div id="customerOrdersList" style="margin-top:12px;">Loading your orders...</div>
+    </div>
+  </section>
+
+  <!-- PUBLIC / GUEST ORDER TRACKING SECTION -->
+  <section id="trackOrder" class="hidden">
+    <div class="panel">
+      <h2>Track Order Status</h2>
+      <p class="small">Apni Order ID aur registered 10-digit mobile number daalein.</p>
+      <input id="trackOrderId" placeholder="Order ID (e.g. GL1733150000000)">
+      <input id="trackMobile" placeholder="10-digit mobile number" maxlength="10">
+      <button onclick="handleTrackOrder()">Check Status</button>
+      <div id="trackResult" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER LOGIN / SIGNUP SECTION -->
+  <section id="customerAuth" class="hidden panel">
+    <div class="tab-row">
+      <button id="tabLoginBtn" onclick="switchCustomerAuthMode('login')">Customer Login</button>
+      <button id="tabSignupBtn" class="secondary" onclick="switchCustomerAuthMode('signup')">New Account (Sign Up)</button>
+    </div>
+    <h2 id="customerAuthTitle">Customer Login</h2>
+    <input id="custRegName" class="hidden" placeholder="Your Full Name">
+    <input id="custRegMobile" class="hidden" placeholder="10-digit Mobile Number" maxlength="10">
+    <input id="custEmail" type="email" placeholder="Email Address">
+    <input id="custPassword" type="password" placeholder="Password (min 6 characters)">
+    <button id="customerAuthSubmitBtn" onclick="submitCustomerAuth()">Login</button>
+    <p id="customerAuthMsg" class="small"></p>
+  </section>
+
+  <!-- ADMIN LOGIN SECTION -->
+  <section id="adminLogin" class="hidden panel">
+    <h2>Admin Login</h2>
+    <p class="small">Firebase Authentication mein bane Admin account se login karein.</p>
+    <input id="adminEmail" type="email" placeholder="Admin Email">
+    <input id="adminPassword" type="password" placeholder="Admin Password">
+    <button id="adminLoginSubmitBtn" onclick="loginAdmin()">Login as Admin</button>
+    <div id="loginMessage"></div>
+  </section>
+
+  <!-- ADMIN PANEL SECTION -->
+  <section id="adminPanel" class="hidden">
+    <div class="panel">
+      <div class="section-brand-row">
+        <span id="adminBrandLogo"></span>
+        <h2 style="margin:0;">Sales &amp; Store Overview (Live)</h2>
+      </div>
+      <div id="adminSalesStats" class="stats-grid">Loading stats...</div>
+    </div>
+
+    
+    <div class="panel" id="adminStoreLocationPanel">
+      <h2>Store Location &amp; Delivery Radius (Live Firestore)</h2>
+      <p class="small">Yahan save karne par HTML code badle bina store ki location aur delivery radius live update ho jayegi.</p>
+      <input id="storeLatInput" type="number" step="any" placeholder="Store Latitude (e.g. 23.5204)">
+      <input id="storeLngInput" type="number" step="any" placeholder="Store Longitude (e.g. 87.3119)">
+      <input id="storeRadiusInput" type="number" min="0.5" step="0.5" placeholder="Delivery Radius in km (e.g. 5)">
+      <input id="storeAddressInput" placeholder="Store Address / Landmark (optional)">
+      <div class="map-btn-row">
+        <button type="button" id="detectStoreGpsBtn" class="secondary" onclick="detectStoreCurrentLocation()">&#128205; Use Current GPS as Store</button>
+        <button type="button" id="saveStoreLocationBtn" onclick="saveStoreLocationSettings()">Save Store Location</button>
+      </div>
+      <p id="storeLocationMsg" class="small"></p>
+      <div id="activeStoreLocationSummary" class="delivery-note"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Admin Dashboard &mdash; Manage Products</h2>
+      <input id="productName" placeholder="Product name">
+      <select id="productCategory">
+        <option value="General">General</option>
+        <option value="Fruits">Fruits</option>
+        <option value="Vegetables">Vegetables</option>
+        <option value="Dairy">Dairy</option>
+        <option value="Pantry">Pantry</option>
+        <option value="Beverages">Beverages</option>
+      </select>
+      <input id="productPrice" type="number" min="0" step="0.01" placeholder="Product Price &#8377;">
+      <input id="productStock" type="number" min="0" step="1" placeholder="Stock quantity">
+
+      <div class="img-upload-box">
+        <label class="upload-title" for="productImageFile">Direct Image Upload (Computer / Phone se)</label>
+        <input id="productImageFile" type="file" accept="image/*" onchange="handleProductImageFile(this)">
+        <p class="small" style="margin:4px 0;">Photo select karte hi automatically compress hokar neeche URL/data box mein set ho jayegi.</p>
+        <input id="productImage" placeholder="Ya Product Image URL paste karein (optional)" oninput="syncImagePreviewFromInput()">
+        <img id="productImagePreview" alt="Product Image Preview">
+      </div>
+
+      <button id="saveProductButton" onclick="saveProduct()">Save Product</button>
+      <button class="secondary" onclick="clearForm()">Clear</button>
+      <p id="productMessage" class="small"></p>
+
+      <div id="adminProducts"></div>
+    </div>
+
+    <div class="panel">
+      <h2>All Customer Orders (Live)</h2>
+      <button class="secondary" onclick="refreshAdminOrders()">Refresh Orders</button>
+      <div id="adminOrders" style="margin-top:12px;">Loading orders...</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- PRINTABLE BILL CONTAINER -->
+<div id="printBillArea"></div>
+
+<script>
+const LOGO_SRC = "file_00000000a87c8211a6afe7bd259f84a2.png";
+const FREE_DELIVERY_MIN = 500;
+const DELIVERY_CHARGE = 20;
+let DELIVERY_RADIUS_KM = 5;
+// Default fallback coordinates (Firestore settings/store load hone par live values se update ho jayenge)
+let STORE_LAT = 23.5204;
+let STORE_LNG = 87.3119;
+let STORE_ADDRESS = "";
+
+function refreshStoreRadiusLabels() {
+  const banner = document.getElementById("deliveryRadiusInfo");
+  if (banner) {
+    const addrText = STORE_ADDRESS ? ` (${escapeHTML(STORE_ADDRESS)})` : "";
+    banner.innerHTML = `&#128666; Delivery Radius: <b>${escapeHTML(DELIVERY_RADIUS_KM)} km</b> from Greenleaf Grocery Store${addrText}`;
+  }
+  const summaryEl = document.getElementById("activeStoreLocationSummary");
+  if (summaryEl) {
+    summaryEl.innerHTML = `Active Store Coordinates: <b>${escapeHTML(STORE_LAT)}, ${escapeHTML(STORE_LNG)}</b> &bull; Radius: <b>${escapeHTML(DELIVERY_RADIUS_KM)} km</b>${STORE_ADDRESS ? ` &bull; Address: <b>${escapeHTML(STORE_ADDRESS)}</b>` : ""}`;
+  }
+}
+
+function populateStoreLocationForm() {
+  const latInp = document.getElementById("storeLatInput");
+  const lngInp = document.getElementById("storeLngInput");
+  const radInp = document.getElementById("storeRadiusInput");
+  const addrInp = document.getElementById("storeAddressInput");
+  if (latInp) latInp.value = STORE_LAT;
+  if (lngInp) lngInp.value = STORE_LNG;
+  if (radInp) radInp.value = DELIVERY_RADIUS_KM;
+  if (addrInp) addrInp.value = STORE_ADDRESS || "";
+  refreshStoreRadiusLabels();
+}
+
+function detectStoreCurrentLocation() {
+  const btn = document.getElementById("detectStoreGpsBtn");
+  const msg = document.getElementById("storeLocationMsg");
+  if (!navigator.geolocation) {
+    if (msg) msg.innerText = "Aapka browser GPS location support nahi karta.";
+    return;
+  }
+  if (btn) btn.disabled = true;
+  if (msg) msg.innerText = "Store ki current GPS location fetch ho rahi hai...";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const latInp = document.getElementById("storeLatInput");
+      const lngInp = document.getElementById("storeLngInput");
+      if (latInp) latInp.value = lat;
+      if (lngInp) lngInp.value = lng;
+      if (msg) msg.innerText = `GPS coordinates set (${lat}, ${lng}). Ab 'Save Store Location' par click karein.`;
+      if (btn) btn.disabled = false;
+    },
+    (err) => {
+      if (btn) btn.disabled = false;
+      if (msg) msg.innerText = "GPS location nahi mil saki: " + err.message;
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+async function saveStoreLocationSettings() {
+  const msg = document.getElementById("storeLocationMsg");
+  const btn = document.getElementById("saveStoreLocationBtn");
+  if (!currentUser || !currentUser.isAdmin) {
+    if (msg) msg.innerText = "Pehle Admin account se login karein.";
+    return;
+  }
+  if (typeof window.firebaseSaveStoreLocation !== "function") {
+    if (msg) msg.innerText = "Firebase abhi load ho raha hai, 2 second baad dobara click karein.";
+    return;
+  }
+  const lat = Number(document.getElementById("storeLatInput").value);
+  const lng = Number(document.getElementById("storeLngInput").value);
+  const radiusKm = Number(document.getElementById("storeRadiusInput").value);
+  const address = (document.getElementById("storeAddressInput").value || "").trim();
+
+  if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    alert("Sahi Latitude (-90 se 90) aur Longitude (-180 se 180) daalein.");
+    return;
+  }
+  if (isNaN(radiusKm) || radiusKm <= 0) {
+    alert("Sahi delivery radius (km mein) daalein.");
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  if (msg) msg.innerText = "Store location save ho rahi hai...";
+
+  try {
+    await window.firebaseSaveStoreLocation({ lat, lng, radiusKm, address });
+    window.setStoreLocationFromFirebase({ lat, lng, radiusKm, address });
+    if (msg) msg.innerText = "Store location live update ho gayi hai! Ab HTML code badalne ki zaroorat nahi.";
+  } catch (err) {
+    if (msg) msg.innerText = "Save failed: " + err.message;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+window.setStoreLocationFromFirebase = function(cfg) {
+  if (!cfg) return;
+  if (cfg.lat != null && !isNaN(Number(cfg.lat))) STORE_LAT = Number(cfg.lat);
+  if (cfg.lng != null && !isNaN(Number(cfg.lng))) STORE_LNG = Number(cfg.lng);
+  if (cfg.radiusKm != null && !isNaN(Number(cfg.radiusKm)) && Number(cfg.radiusKm) > 0) {
+    DELIVERY_RADIUS_KM = Number(cfg.radiusKm);
+  }
+  if (typeof cfg.address === "string") {
+    STORE_ADDRESS = cfg.address.trim();
+  }
+  refreshStoreRadiusLabels();
+  const curLat = document.getElementById("deliveryLat")?.value.trim();
+  const curLng = document.getElementById("deliveryLng")?.value.trim();
+  if (curLat && curLng) {
+    evaluateDeliveryRadius(curLat, curLng, `Location (${curLat}, ${curLng})`);
+  }
+};
+
+let products = [];
+let selectedCategory = "All";
+let onlyInStock = false;
+let selectedOrderStatusFilter = "All";
+let cart = JSON.parse(localStorage.getItem("glCart")) || {};
+let adminOrders = [];
+let customerOrders = [];
+let trackedOrder = null;
+let lastPlacedOrder = null;
+let editingId = null;
+
+let currentUser = null;
+let customerAuthMode = "login";
+
+let unsubscribeCustomerOrders = null;
+let unsubscribeAdminOrders = null;
+
+// 5KM HAVERSINE DISTANCE & RADIUS HELPERS
+function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(Number(lat2) - Number(lat1));
+  const dLon = toRad(Number(lon2) - Number(lon1));
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(Number(lat1))) *
+      Math.cos(toRad(Number(lat2))) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Number((R * c).toFixed(2));
+}
+
+function evaluateDeliveryRadius(lat, lng, sourceLabel = "Location") {
+  const distEl = document.getElementById("deliveryDistanceKm");
+  const flagEl = document.getElementById("deliveryWithinRadius");
+  const placeBtn = document.getElementById("placeOrderBtn");
+
+  if (lat === "" || lng === "" || lat == null || lng == null || isNaN(Number(lat)) || isNaN(Number(lng))) {
+    if (distEl) distEl.value = "";
+    if (flagEl) flagEl.value = "unknown";
+    if (placeBtn) placeBtn.disabled = false;
+    return { checked: false, allowed: true, distanceKm: null };
+  }
+
+  const distanceKm = calculateDistanceKm(STORE_LAT, STORE_LNG, Number(lat), Number(lng));
+  const allowed = distanceKm <= DELIVERY_RADIUS_KM;
+
+  if (distEl) distEl.value = String(distanceKm);
+  if (flagEl) flagEl.value = allowed ? "true" : "false";
+  if (placeBtn) placeBtn.disabled = !allowed;
+
+  if (allowed) {
+    setPinStatusMessage(
+      `&#9989; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai (${DELIVERY_RADIUS_KM} km radius ke andar — Delivery Available).`,
+      "ok"
+    );
+  } else {
+    setPinStatusMessage(
+      `&#10060; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai. Hum sirf <b>${DELIVERY_RADIUS_KM} km</b> radius ke andar delivery karte hain.`,
+      "err"
+    );
+  }
+
+  return { checked: true, allowed, distanceKm };
+}
+
+async function geocodeQueryToRadius(queryStr, sourceLabel = "Address") {
+  if (!queryStr) return;
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=${encodeURIComponent(queryStr)}`;
+    const resp = await fetch(url);
+    const results = await resp.json();
+    if (Array.isArray(results) && results.length > 0) {
+      const foundLat = Number(results[0].lat).toFixed(6);
+      const foundLng = Number(results[0].lon).toFixed(6);
+      const latEl = document.getElementById("deliveryLat");
+      const lngEl = document.getElementById("deliveryLng");
+      if (latEl) latEl.value = foundLat;
+      if (lngEl) lngEl.value = foundLng;
+      syncCheckoutMapPreview();
+      return evaluateDeliveryRadius(foundLat, foundLng, `${sourceLabel} (${foundLat}, ${foundLng})`);
+    }
+  } catch (_) {}
+  return evaluateDeliveryRadius(null, null, sourceLabel);
+}
+
+// PIN CODE + GPS + GOOGLE MAPS DELIVERY HELPERS
+function setPinStatusMessage(msg, type = "") {
+  const el = document.getElementById("pinLocationStatus");
+  if (!el) return;
+  el.className = "pin-status-badge" + (type ? ` ${type}` : "");
+  el.innerHTML = msg;
+}
+
+function buildGoogleMapsSearchUrl(queryText) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryText)}`;
+}
+
+function buildGoogleMapsCoordsUrl(lat, lng) {
+  return `https://www.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}`;
+}
+
+function buildEmbedMapUrl(queryOrCoords, zoom = 15) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(queryOrCoords)}&z=${zoom}&output=embed`;
+}
+
+function getOrderGoogleMapsUrl(order) {
+  if (!order) return "https://www.google.com/maps";
+  if (order.mapUrl && /^https:\/\/(www\.)?google\.[a-z.]+\/maps/i.test(order.mapUrl)) {
+    return order.mapUrl;
+  }
+  if (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "") {
+    return buildGoogleMapsCoordsUrl(order.locationLat, order.locationLng);
+  }
+  const combined = [order.address, order.areaInfo, order.pincode].filter(Boolean).join(", ");
+  if (combined) {
+    return buildGoogleMapsSearchUrl(combined);
+  }
+  return "https://www.google.com/maps";
+}
+
+function renderOrderMapLinkHTML(order, label = "Track / Open in Google Maps") {
+  const url = getOrderGoogleMapsUrl(order);
+  const coordsText = (order && order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "")
+    ? ` <span class="small">(${escapeHTML(order.locationLat)}, ${escapeHTML(order.locationLng)})</span>`
+    : "";
+  return `<a class="order-map-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">&#128506; ${escapeHTML(label)}</a>${coordsText}`;
+}
+
+function syncCheckoutMapPreview() {
+  const pin = (document.getElementById("customerPincode")?.value || "").trim();
+  const addr = (document.getElementById("customerAddress")?.value || "").trim();
+  const lat = (document.getElementById("deliveryLat")?.value || "").trim();
+  const lng = (document.getElementById("deliveryLng")?.value || "").trim();
+  const areaInfo = (document.getElementById("deliveryAreaInfo")?.value || "").trim();
+
+  let gmapUrl = "https://www.google.com/maps";
+  let embedQuery = "India";
+  let zoom = 5;
+
+  if (lat && lng) {
+    gmapUrl = buildGoogleMapsCoordsUrl(lat, lng);
+    embedQuery = `${lat},${lng}`;
+    zoom = 16;
+  } else if (addr || pin || areaInfo) {
+    const queryStr = [addr, areaInfo, pin].filter(Boolean).join(", ");
+    gmapUrl = buildGoogleMapsSearchUrl(queryStr);
+    embedQuery = queryStr;
+    zoom = pin ? 14 : 15;
+  }
+
+  const linkEl = document.getElementById("checkoutGmapLink");
+  const hiddenUrlEl = document.getElementById("deliveryMapUrl");
+  const frameEl = document.getElementById("checkoutMapFrame");
+
+  if (linkEl) linkEl.href = gmapUrl;
+  if (hiddenUrlEl) hiddenUrlEl.value = gmapUrl;
+  if (frameEl) {
+    const nextSrc = buildEmbedMapUrl(embedQuery, zoom);
+    if (frameEl.src !== nextSrc) {
+      frameEl.src = nextSrc;
+    }
+  }
+  return gmapUrl;
+}
+
+
+let pincodeAutoTimer = null;
+let lastManualPin = "";
+
+function handlePincodeInput() {
+  const pinEl = document.getElementById("customerPincode");
+  if (!pinEl) return;
+  const cleanPin = pinEl.value.replace(/\D/g, "").slice(0, 6);
+  pinEl.value = cleanPin;
+  lastManualPin = cleanPin;
+
+  const latEl = document.getElementById("deliveryLat");
+  const lngEl = document.getElementById("deliveryLng");
+  const distEl = document.getElementById("deliveryDistanceKm");
+  const flagEl = document.getElementById("deliveryWithinRadius");
+  const areaHidden = document.getElementById("deliveryAreaInfo");
+  const placeBtn = document.getElementById("placeOrderBtn");
+
+  if (latEl) latEl.value = "";
+  if (lngEl) lngEl.value = "";
+  if (distEl) distEl.value = "";
+  if (flagEl) flagEl.value = "unknown";
+  if (areaHidden) areaHidden.value = "";
+  if (placeBtn) placeBtn.disabled = false;
+
+  syncCheckoutMapPreview();
+
+  if (pincodeAutoTimer) clearTimeout(pincodeAutoTimer);
+  if (/^[1-9][0-9]{5}$/.test(cleanPin)) {
+    pincodeAutoTimer = setTimeout(() => {
+      lookupPincodeAndCenterMap(cleanPin);
+    }, 350);
+  }
+}
+
+let addressAutoLocateTimer = null;
+
+function handleAddressChange() {
+  const addrEl = document.getElementById("customerAddress");
+  if (!addrEl) return;
+  const addrVal = addrEl.value.trim();
+
+  syncCheckoutMapPreview();
+
+  if (addressAutoLocateTimer) clearTimeout(addressAutoLocateTimer);
+  if (addrVal.length >= 6) {
+    addressAutoLocateTimer = setTimeout(async () => {
+      const curLat = document.getElementById("deliveryLat")?.value.trim();
+      const curLng = document.getElementById("deliveryLng")?.value.trim();
+      if (!curLat || !curLng) {
+        await geocodeQueryToRadius(`${addrVal}, India`, "Address");
+      }
+    }, 800);
+  }
+}
+
+async function lookupPincodeAndCenterMap(explicitPin) {
+  const pinEl = document.getElementById("customerPincode");
+  const pin = String(explicitPin || pinEl?.value || "").replace(/\D/g, "").slice(0, 6);
+  const addrEl = document.getElementById("customerAddress");
+  const areaHidden = document.getElementById("deliveryAreaInfo");
+
+  if (!/^[1-9][0-9]{5}$/.test(pin)) {
+    setPinStatusMessage("Kripya sahi 6-digit Pin Code daalein.", "err");
+    return;
+  }
+
+  if (lastManualPin && pin !== lastManualPin && pinEl) {
+    pinEl.value = lastManualPin;
+    return;
+  }
+
+  setPinStatusMessage(`Pin Code <b>${escapeHTML(pin)}</b> verify ho raha hai...`, "");
+
+  try {
+    const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+    const data = await res.json();
+
+    if (Array.isArray(data) && data[0]?.Status === "Success" && data[0]?.PostOffice?.length) {
+      const po = data[0].PostOffice[0];
+      const areaSummary = `${po.Name}, ${po.District}, ${po.State} - ${pin}`;
+      if (areaHidden) areaHidden.value = areaSummary;
+      if (addrEl && !addrEl.value.trim()) {
+        addrEl.placeholder = `House/Flat No., Street, Landmark (${po.Name}, ${po.District})`;
+      }
+      setPinStatusMessage(
+        `&#128205; Area mila: <b>${escapeHTML(po.Name)}, ${escapeHTML(po.District)} (${escapeHTML(po.State)})</b> &bull; Pin: <b>${escapeHTML(pin)}</b>. Map update ho raha hai...`,
+        ""
+      );
+      syncCheckoutMapPreview();
+      const customAddr = (addrEl?.value || "").trim();
+      const queryToUse = customAddr
+        ? `${customAddr}, ${po.Name}, ${po.District}, ${po.State}, ${pin}, India`
+        : `${po.Name}, ${po.District}, ${po.State}, ${pin}, India`;
+      const geoRes = await geocodeQueryToRadius(queryToUse, `${po.Name}, ${po.District}`);
+      if (!geoRes || !geoRes.checked) {
+        setPinStatusMessage(
+          `&#9989; Pin <b>${escapeHTML(pin)}</b> verified: <b>${escapeHTML(po.Name)}, ${escapeHTML(po.District)}, ${escapeHTML(po.State)}</b>. Aap apna poora address likh kar order place kar sakte hain.`,
+          "ok"
+        );
+      }
+    } else {
+      if (areaHidden) areaHidden.value = `Pin Code ${pin}`;
+      syncCheckoutMapPreview();
+      await geocodeQueryToRadius(`${pin}, India`, `Pin ${pin}`);
+    }
+  } catch (_) {
+    syncCheckoutMapPreview();
+  }
+}
+
+async function verifyPincodeExists(pin) {
+  if (!/^[1-9][0-9]{5}$/.test(pin)) return false;
+  try {
+    const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+    const data = await res.json();
+    return Array.isArray(data) && data[0]?.Status === "Success" && Array.isArray(data[0]?.PostOffice) && data[0].PostOffice.length > 0;
+  } catch (_) {
+    return false;
+  }
+}
+
+function acquireBestPosition(timeoutMs = 12000) {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Geolocation not supported"));
+      return;
+    }
+
+    let bestPos = null;
+    let settled = false;
+    let watchId = null;
+
+    const finish = (pos, err) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (watchId !== null && navigator.geolocation.clearWatch) {
+        navigator.geolocation.clearWatch(watchId);
+      }
+      if (pos) resolve(pos);
+      else reject(err || new Error("Unable to fetch location"));
+    };
+
+    const timer = setTimeout(() => {
+      if (bestPos) {
+        finish(bestPos, null);
+      } else {
+        navigator.geolocation.getCurrentPosition(
+          (p) => finish(p, null),
+          (e) => finish(null, e),
+          { enableHighAccuracy: false, timeout: 6000, maximumAge: 0 }
+        );
+      }
+    }, timeoutMs);
+
+    // Fire immediate getCurrentPosition in parallel so laptops/browsers without continuous watch updates respond quickly
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        const acc = Number(p.coords.accuracy || 999999);
+        if (!bestPos || acc < Number(bestPos.coords.accuracy || 999999)) {
+          bestPos = p;
+        }
+        if (acc <= 100) {
+          finish(bestPos, null);
+        }
+      },
+      () => {},
+      { enableHighAccuracy: true, timeout: 5500, maximumAge: 0 }
+    );
+
+    if (navigator.geolocation.watchPosition) {
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const acc = Number(pos.coords.accuracy || 999999);
+          if (!bestPos || acc < Number(bestPos.coords.accuracy || 999999)) {
+            bestPos = pos;
+          }
+          // Stop early once we have a solid GPS accuracy (<= 100m)
+          if (acc <= 100) {
+            finish(bestPos, null);
+          }
+        },
+        (err) => {
+          if (!bestPos) {
+            navigator.geolocation.getCurrentPosition(
+              (p) => finish(p, null),
+              (e2) => finish(null, e2),
+              { enableHighAccuracy: false, timeout: 5000, maximumAge: 0 }
+            );
+          }
+        },
+        { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 0 }
+      );
+    } else {
+      navigator.geolocation.getCurrentPosition(
+        (p) => finish(p, null),
+        (e) => finish(null, e),
+        { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 0 }
+      );
+    }
+  });
+}
+
+function detectCustomerLocation() {
+  const btn = document.getElementById("detectLocationBtn");
+  const addrEl = document.getElementById("customerAddress");
+  const latEl = document.getElementById("deliveryLat");
+  const lngEl = document.getElementById("deliveryLng");
+  const areaHidden = document.getElementById("deliveryAreaInfo");
+
+  if (!navigator.geolocation) {
+    setPinStatusMessage(
+      "Aapka browser GPS support nahi karta. Kripya apna address neeche likh kar order place karein.",
+      "warn"
+    );
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  setPinStatusMessage("&#128205; Aapki live location fetch ho rahi hai...", "");
+
+  acquireBestPosition(9000)
+    .then(async (pos) => {
+      const lat = Number(pos.coords.latitude).toFixed(6);
+      const lng = Number(pos.coords.longitude).toFixed(6);
+      const acc = Math.round(Number(pos.coords.accuracy || 0));
+
+      if (latEl) latEl.value = lat;
+      if (lngEl) lngEl.value = lng;
+
+      let placeLabel = `Live Location (${lat}, ${lng})`;
+      let resolvedAddress = "";
+
+      try {
+        const resp = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
+        );
+        const geo = await resp.json();
+        if (geo?.display_name) {
+          resolvedAddress = geo.display_name;
+          if (areaHidden) areaHidden.value = geo.display_name;
+          const shortArea = geo.address?.suburb || geo.address?.neighbourhood || geo.address?.city || geo.address?.town || geo.address?.county;
+          if (shortArea) placeLabel = shortArea;
+        }
+      } catch (_) {}
+
+      if (addrEl && !addrEl.value.trim() && resolvedAddress) {
+        addrEl.value = resolvedAddress;
+      }
+
+      syncCheckoutMapPreview();
+      const radiusCheck = evaluateDeliveryRadius(lat, lng, placeLabel);
+
+      if (radiusCheck.allowed) {
+        const accNote = acc > 0 ? ` &bull; Accuracy: ~${acc}m` : "";
+        setPinStatusMessage(
+          `&#9989; <b>${escapeHTML(placeLabel)}</b> (${lat}, ${lng}) &bull; Store se <b>${radiusCheck.distanceKm} km</b> door (${DELIVERY_RADIUS_KM} km ke andar)${accNote}.`,
+          "ok"
+        );
+      } else {
+        setPinStatusMessage(
+          `&#10060; <b>${escapeHTML(placeLabel)}</b> (${lat}, ${lng}) store se <b>${radiusCheck.distanceKm} km</b> door hai. Delivery sirf <b>${DELIVERY_RADIUS_KM} km</b> ke andar hoti hai.`,
+          "err"
+        );
+      }
+
+      if (btn) btn.disabled = false;
+    })
+    .catch((err) => {
+      if (btn) btn.disabled = false;
+      if (err && err.code === 1) {
+        setPinStatusMessage(
+          "Location permission allow nahi hai. Browser mein Location ON karein ya neeche apna address likh kar order karein.",
+          "warn"
+        );
+      } else {
+        setPinStatusMessage(
+          "GPS signal nahi mil paya. Ek baar aur <b>Get My Live Location</b> dabayein ya neeche address likh kar order karein.",
+          "warn"
+        );
+      }
+    });
+}
+
+function renderLogoImg(className = "site-logo") {
+  return `<img src="${escapeHTML(LOGO_SRC)}" alt="Greenleaf Grocery Logo" class="${escapeHTML(className)}" onerror="this.style.display='none'">`;
+}
+
+function applyLogoEverywhere() {
+  const favicon = document.getElementById("siteFavicon");
+  if (favicon) favicon.href = LOGO_SRC;
+
+  const headerWrap = document.getElementById("headerLogoWrap");
+  if (headerWrap) headerWrap.innerHTML = renderLogoImg("site-logo");
+
+  const successLogo = document.getElementById("orderSuccessLogo");
+  if (successLogo) successLogo.innerHTML = renderLogoImg("inline-logo");
+
+  const adminLogo = document.getElementById("adminBrandLogo");
+  if (adminLogo) adminLogo.innerHTML = renderLogoImg("inline-logo");
+}
+
+function setImagePreview(src) {
+  const preview = document.getElementById("productImagePreview");
+  if (!preview) return;
+  const cleanSrc = String(src || "").trim();
+  if (!cleanSrc || cleanSrc === "no-image") {
+    preview.src = "";
+    preview.style.display = "none";
+    return;
+  }
+  preview.src = cleanSrc;
+  preview.style.display = "block";
+  preview.onerror = function() {
+    preview.style.display = "none";
+  };
+}
+
+function syncImagePreviewFromInput() {
+  const val = document.getElementById("productImage").value.trim();
+  if (val) {
+    uploadedProductImageData = "";
+    setImagePreview(val);
+  } else {
+    setImagePreview(uploadedProductImageData);
+  }
+}
+
+let uploadedProductImageData = "";
+
+function handleProductImageFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+
+  if (!file.type || !file.type.startsWith("image/")) {
+    alert("Kripya sirf valid image file (JPG, PNG, WEBP) chunein.");
+    input.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const maxWidth = 600;
+      const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+      const approxBytes = compressedDataUrl.length;
+      if (approxBytes > 750000) {
+        alert("Image size thoda bada ho gaya hai (Firestore 1MB limit ke kareeb). Kripya chhoti photo ya image URL use karein.");
+        input.value = "";
+        return;
+      }
+
+      uploadedProductImageData = compressedDataUrl;
+      document.getElementById("productImage").value = "";
+      document.getElementById("productImage").placeholder = `Uploaded photo ready (~${Math.round(approxBytes / 1024)} KB) — ya naya URL daalein`;
+      setImagePreview(compressedDataUrl);
+      document.getElementById("productMessage").innerText = "Image compressed & ready! Ab 'Save Product' par click karein.";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function getEffectiveProductImage() {
+  const urlVal = document.getElementById("productImage").value.trim();
+  if (urlVal) return urlVal;
+  return uploadedProductImageData;
+}
+
+function getCategoryIcon(category) {
+  const c = String(category || "").toLowerCase();
+  if (c.includes("fruit")) return "&#127818;";
+  if (c.includes("veg")) return "&#129382;";
+  if (c.includes("dairy") || c.includes("milk")) return "&#129371;";
+  if (c.includes("pantry") || c.includes("grain") || c.includes("bread")) return "&#127838;";
+  if (c.includes("bev") || c.includes("drink") || c.includes("juice")) return "&#129380;";
+  return "&#128722;";
+}
+
+function formatPrice(amount) {
+  return Number(amount || 0).toLocaleString("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  });
+}
+
+function formatDateTime(ts) {
+  if (!ts) return "";
+  return new Date(Number(ts)).toLocaleString("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
+function calculateDeliveryCharge(subtotal) {
+  if (subtotal <= 0) return 0;
+  return subtotal < FREE_DELIVERY_MIN ? DELIVERY_CHARGE : 0;
+}
+
+function renderSummaryHTML(subtotal) {
+  const delivery = calculateDeliveryCharge(subtotal);
+  const grandTotal = subtotal + delivery;
+  const deliveryLabel = subtotal <= 0
+    ? formatPrice(0)
+    : (delivery === 0 ? `<b style="color:#176b3a;">FREE</b>` : formatPrice(delivery));
+
+  return `
+    <p><span>Items Subtotal:</span> <span>${formatPrice(subtotal)}</span></p>
+    <p><span>Delivery Charge:</span> <span>${deliveryLabel}</span></p>
+    <p class="grand-total"><span>Grand Total:</span> <span>${formatPrice(grandTotal)}</span></p>
+  `;
+}
+
+// ADMIN SALES STATS
+function renderAdminSalesStats() {
+  const container = document.getElementById("adminSalesStats");
+  if (!container) return;
+
+  const activeOrders = adminOrders.filter(o => o.status !== "Cancelled");
+  const totalRevenue = activeOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+  const deliveredRevenue = adminOrders
+    .filter(o => o.status === "Delivered")
+    .reduce((sum, o) => sum + Number(o.total || 0), 0);
+  const pendingCount = adminOrders.filter(o => ["Pending", "Accepted", "Packed", "Out for Delivery"].includes(o.status)).length;
+  const deliveredCount = adminOrders.filter(o => o.status === "Delivered").length;
+  const cancelledCount = adminOrders.filter(o => o.status === "Cancelled").length;
+  const lowStockCount = products.filter(p => Number(p.stock || 0) <= 5).length;
+
+  container.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">Net Order Value</div>
+      <div class="stat-value">${formatPrice(totalRevenue)}</div>
+      <div class="small">${activeOrders.length} active/completed orders</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Delivered Revenue</div>
+      <div class="stat-value">${formatPrice(deliveredRevenue)}</div>
+      <div class="small">${deliveredCount} delivered orders</div>
+    </div>
+    <div class="stat-card warn">
+      <div class="stat-label">In Progress</div>
+      <div class="stat-value">${pendingCount}</div>
+      <div class="small">Pending to Out for Delivery</div>
+    </div>
+    <div class="stat-card danger-card">
+      <div class="stat-label">Cancelled Orders</div>
+      <div class="stat-value">${cancelledCount}</div>
+      <div class="small">Stock auto-restored</div>
+    </div>
+    <div class="stat-card ${lowStockCount > 0 ? "warn" : ""}">
+      <div class="stat-label">Low Stock Items</div>
+      <div class="stat-value">${lowStockCount}</div>
+      <div class="small">Stock &le; 5 units</div>
+    </div>
+  `;
+}
+
+// BILL PRINTING LOGIC
+function findOrderById(orderId) {
+  const idStr = String(orderId);
+  if (lastPlacedOrder && String(lastPlacedOrder.id) === idStr) return lastPlacedOrder;
+  if (trackedOrder && String(trackedOrder.id) === idStr) return trackedOrder;
+  const inCust = customerOrders.find(o => String(o.id) === idStr);
+  if (inCust) return inCust;
+  const inAdmin = adminOrders.find(o => String(o.id) === idStr);
+  if (inAdmin) return inAdmin;
+  return null;
+}
+
+function printOrderBill(orderId) {
+  const order = findOrderById(orderId);
+  if (!order) {
+    alert("Bill details nahi mil paye.");
+    return;
+  }
+
+  const items = order.items || [];
+  const computedSubtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.qty || 0), 0);
+  const subtotal = Number(order.subtotal ?? computedSubtotal);
+  const deliveryCharge = Number(order.deliveryCharge ?? calculateDeliveryCharge(subtotal));
+  const grandTotal = Number(order.total ?? (subtotal + deliveryCharge));
+
+  const rowsHtml = items.map(i => {
+    const qty = Number(i.qty || 0);
+    const rate = Number(i.price || 0);
+    const amount = rate * qty;
+    return `
+      <tr>
+        <td>${escapeHTML(i.name)}</td>
+        <td>${qty}</td>
+        <td>${formatPrice(rate)}</td>
+        <td>${formatPrice(amount)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  const cancelledRow = order.status === "Cancelled" && order.cancelledAt
+    ? `<p><span>Cancelled At:</span> <span>${escapeHTML(formatDateTime(order.cancelledAt))}</span></p>`
+    : "";
+
+  const pinPart = order.pincode ? ` &mdash; Pin: <b>${escapeHTML(order.pincode)}</b>` : "";
+  const gpsPart = (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "")
+    ? `<p class="small" style="margin:4px 0;"><b>GPS:</b> ${escapeHTML(order.locationLat)}, ${escapeHTML(order.locationLng)}</p>`
+    : "";
+
+  document.getElementById("printBillArea").innerHTML = `
+    <div class="bill-box">
+      <div class="bill-header">
+        ${renderLogoImg("bill-logo")}
+        <h2>Greenleaf Grocery</h2>
+        <p class="small" style="margin:0;">Tax / Order Invoice &bull; Cash on Delivery</p>
+      </div>
+      <p class="small" style="margin:4px 0;"><b>Order ID:</b> ${escapeHTML(order.id)}</p>
+      <p class="small" style="margin:4px 0;"><b>Date:</b> ${escapeHTML(order.date || formatDateTime(order.createdAt))}</p>
+      <p class="small" style="margin:4px 0;"><b>Status:</b> ${escapeHTML(order.status)}</p>
+      <p class="small" style="margin:4px 0;"><b>Customer:</b> ${escapeHTML(order.name || "")} (${escapeHTML(order.mobile || "")})</p>
+      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}${pinPart}</p>
+      ${gpsPart}
+
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Rate</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+
+      <div class="bill-totals">
+        <p><span>Items Subtotal:</span> <span>${formatPrice(subtotal)}</span></p>
+        <p><span>Delivery Charge:</span> <span>${deliveryCharge === 0 ? "FREE" : formatPrice(deliveryCharge)}</span></p>
+        <p><span>Payment Mode:</span> <span>${escapeHTML(order.payment || "Cash on Delivery")}</span></p>
+        ${cancelledRow}
+        <p class="bill-grand"><span>Grand Total:</span> <span>${formatPrice(grandTotal)}</span></p>
+      </div>
+      <p class="small" style="text-align:center;margin-top:16px;">Thank you for shopping with Greenleaf Grocery!</p>
+    </div>
+  `;
+
+  window.print();
+}
+
+function printConfirmedOrder() {
+  if (lastPlacedOrder && lastPlacedOrder.id) {
+    printOrderBill(lastPlacedOrder.id);
+  }
+}
+
+function saveCart() {
+  localStorage.setItem("glCart", JSON.stringify(cart));
+}
+
+function sanitizeCartAgainstProducts() {
+  let changed = false;
+  for (const id of Object.keys(cart)) {
+    const p = products.find(x => String(x.id) === String(id));
+    const stock = p ? Number(p.stock) : 0;
+    if (!p || stock <= 0) {
+      delete cart[id];
+      changed = true;
+    } else if (Number(cart[id]) > stock) {
+      cart[id] = stock;
+      changed = true;
+    }
+  }
+  if (changed) saveCart();
+}
+
+function stopOrderListeners() {
+  if (typeof unsubscribeCustomerOrders === "function") {
+    unsubscribeCustomerOrders();
+    unsubscribeCustomerOrders = null;
+  }
+  if (typeof unsubscribeAdminOrders === "function") {
+    unsubscribeAdminOrders();
+    unsubscribeAdminOrders = null;
+  }
+}
+
+function hideAll() {
+  [
+    "shop", "cart", "checkout", "orderSuccess",
+    "myOrders", "trackOrder", "customerAuth", "adminLogin", "adminPanel"
+  ].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function showShop() {
+  hideAll();
+  document.getElementById("shop").classList.remove("hidden");
+  renderCategoryBar();
+  renderProducts();
+}
+
+function showCart() {
+  hideAll();
+  document.getElementById("cart").classList.remove("hidden");
+  renderCart();
+}
+
+function showCheckout() {
+  sanitizeCartAgainstProducts();
+  if (Object.keys(cart).length === 0) {
+    alert("Your cart is empty");
+    return;
+  }
+
+  hideAll();
+  document.getElementById("checkout").classList.remove("hidden");
+  document.getElementById("checkoutMessage").innerText = "";
+  document.getElementById("checkoutSummary").innerHTML = renderSummaryHTML(getSubtotal());
+
+  if (currentUser && !currentUser.isAdmin) {
+    document.getElementById("checkoutLoginHint").innerText =
+      `Logged in as ${currentUser.email} — aapki saved delivery details auto-fill ho gayi hain.`;
+    if (currentUser.name && !document.getElementById("customerName").value) {
+      document.getElementById("customerName").value = currentUser.name;
+    }
+    if (currentUser.mobile && !document.getElementById("customerMobile").value) {
+      document.getElementById("customerMobile").value = currentUser.mobile;
+    }
+    if (currentUser.address && !document.getElementById("customerAddress").value) {
+      document.getElementById("customerAddress").value = currentUser.address;
+    }
+    if (currentUser.pincode && !document.getElementById("customerPincode").value) {
+      document.getElementById("customerPincode").value = currentUser.pincode;
+    }
+  } else {
+    document.getElementById("checkoutLoginHint").innerText =
+      "Tip: Customer Login karne par aapka address aur pin code save rahega aur orders ek jagah track honge (Guest checkout bhi chalu hai).";
+  }
+
+  syncCheckoutMapPreview();
+  const existingLat = document.getElementById("deliveryLat")?.value.trim();
+  const existingLng = document.getElementById("deliveryLng")?.value.trim();
+  if (!existingLat || !existingLng) {
+    setTimeout(() => {
+      const checkoutSec = document.getElementById("checkout");
+      if (checkoutSec && !checkoutSec.classList.contains("hidden")) {
+        const curLat = document.getElementById("deliveryLat")?.value.trim();
+        const curLng = document.getElementById("deliveryLng")?.value.trim();
+        if (!curLat || !curLng) {
+          detectCustomerLocation();
+        }
+      }
+    }, 250);
+  }
+}
+
+function showTrackOrder() {
+  hideAll();
+  document.getElementById("trackOrder").classList.remove("hidden");
+  document.getElementById("trackResult").innerHTML = "";
+}
+
+function showMyOrders() {
+  if (!currentUser) {
+    showCustomerAuth();
+    return;
+  }
+  selectedOrderStatusFilter = "All";
+  hideAll();
+  document.getElementById("myOrders").classList.remove("hidden");
+  renderOrderStatusFilterBar();
+  startCustomerOrdersLive();
+}
+
+// CUSTOMER AUTH UI
+function showCustomerAuth() {
+  hideAll();
+  switchCustomerAuthMode("login");
+  document.getElementById("customerAuth").classList.remove("hidden");
+  document.getElementById("customerAuthMsg").innerText = "";
+}
+
+function switchCustomerAuthMode(mode) {
+  customerAuthMode = mode;
+  const isSignup = mode === "signup";
+  document.getElementById("customerAuthTitle").innerText = isSignup ? "Create Customer Account" : "Customer Login";
+  document.getElementById("customerAuthSubmitBtn").innerText = isSignup ? "Sign Up" : "Login";
+  document.getElementById("custRegName").classList.toggle("hidden", !isSignup);
+  document.getElementById("custRegMobile").classList.toggle("hidden", !isSignup);
+  document.getElementById("tabLoginBtn").classList.toggle("secondary", isSignup);
+  document.getElementById("tabSignupBtn").classList.toggle("secondary", !isSignup);
+  document.getElementById("customerAuthMsg").innerText = "";
+}
+
+async function submitCustomerAuth() {
+  const email = document.getElementById("custEmail").value.trim();
+  const password = document.getElementById("custPassword").value;
+  const msg = document.getElementById("customerAuthMsg");
+  const btn = document.getElementById("customerAuthSubmitBtn");
+
+  if (!email || password.length < 6) {
+    msg.innerText = "Sahi email aur kam se kam 6 akshar ka password daalein.";
+    return;
+  }
+
+  btn.disabled = true;
+  msg.innerText = customerAuthMode === "signup" ? "Account ban raha hai..." : "Logging in...";
+
+  try {
+    if (customerAuthMode === "signup") {
+      const name = document.getElementById("custRegName").value.trim();
+      const mobile = document.getElementById("custRegMobile").value.trim();
+      if (!name || !/^[6-9][0-9]{9}$/.test(mobile)) {
+        msg.innerText = "Apna poora naam aur sahi 10-digit mobile number daalein.";
+        btn.disabled = false;
+        return;
+      }
+      await window.firebaseCustomerSignup(email, password, name, mobile);
+    } else {
+      await window.firebaseLoginWithRole(email, password);
+    }
+    msg.innerText = "";
+    showShop();
+  } catch (error) {
+    msg.innerText = "Error: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ADMIN AUTH UI
+function showAdminLogin() {
+  hideAll();
+  document.getElementById("adminLogin").classList.remove("hidden");
+  document.getElementById("loginMessage").innerHTML = "";
+}
+
+async function loginAdmin() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+  const btn = document.getElementById("adminLoginSubmitBtn");
+
+  if (!email || !password) {
+    message.innerHTML = `<p class="small">Enter admin email and password</p>`;
+    return;
+  }
+
+  btn.disabled = true;
+  message.innerHTML = `<p class="small">Verifying admin credentials...</p>`;
+
+  try {
+    const profile = await window.firebaseLoginWithRole(email, password);
+
+    if (!profile.isAdmin) {
+      await window.firebaseLogout();
+      message.innerHTML = `
+        <div class="error-box">
+          <b>Login safal hua, lekin is user ko Admin role nahi mila hai!</b><br><br>
+          Firestore Database mein <b>users</b> collection ke andar niche di gayi ID ka document banayein:<br>
+          - <b>Document ID:</b> <code>${escapeHTML(profile.uid)}</code><br>
+          - <b>Field:</b> <code>role</code> = <code>"admin"</code>
+        </div>
+      `;
+      return;
+    }
+
+    message.innerHTML = "";
+    syncAuthUI(profile);
+  } catch (error) {
+    message.innerHTML = `<div class="error-box">Login failed: ${escapeHTML(error.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function logoutUser() {
+  stopOrderListeners();
+  if (window.firebaseLogout) {
+    try {
+      await window.firebaseLogout();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  showShop();
+}
+
+function showAdminPanel() {
+  if (!currentUser || !currentUser.isAdmin) return;
+  hideAll();
+  document.getElementById("adminPanel").classList.remove("hidden");
+  populateStoreLocationForm();
+  renderAdminSalesStats();
+  renderAdminProducts();
+  startAdminOrdersLive();
+}
+
+function syncAuthUI(userProfile) {
+  stopOrderListeners();
+  currentUser = userProfile;
+  const isLoggedIn = Boolean(userProfile);
+  const isAdmin = Boolean(userProfile && userProfile.isAdmin);
+  const isCustomer = Boolean(userProfile && !userProfile.isAdmin);
+
+  const statusBar = document.getElementById("userStatusBar");
+  if (isLoggedIn) {
+    statusBar.classList.remove("hidden");
+    statusBar.innerText = isAdmin
+      ? `Admin Logged In: ${userProfile.email}`
+      : `Welcome, ${userProfile.name || userProfile.email}`;
+  } else {
+    statusBar.classList.add("hidden");
+    statusBar.innerText = "";
+  }
+
+  document.getElementById("customerLoginBtn").classList.toggle("hidden", isLoggedIn);
+  document.getElementById("adminLoginBtn").classList.toggle("hidden", isLoggedIn);
+  document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
+  document.getElementById("myOrdersBtn").classList.toggle("hidden", !isCustomer);
+  document.getElementById("adminPanelBtn").classList.toggle("hidden", !isAdmin);
+
+  if (isAdmin) {
+    showAdminPanel();
+  } else if (!document.getElementById("adminPanel").classList.contains("hidden")) {
+    showShop();
+  }
+}
+
+// CART LOGIC
+function addToCart(id) {
+  const p = products.find(x => String(x.id) === String(id));
+  if (!p || Number(p.stock) <= 0) {
+    alert("Product out of stock");
+    return;
+  }
+
+  const qty = Number(cart[id] || 0);
+  if (qty >= Number(p.stock)) {
+    alert("Available stock limit reached");
+    return;
+  }
+
+  cart[id] = qty + 1;
+  saveCart();
+  updateCartCount();
+}
+
+function changeQty(id, change) {
+  const p = products.find(x => String(x.id) === String(id));
+  if (!p) return;
+
+  const qty = Number(cart[id] || 0) + change;
+  if (qty <= 0) {
+    delete cart[id];
+  } else if (qty <= Number(p.stock)) {
+    cart[id] = qty;
+  } else {
+    alert("Available stock limit reached");
+  }
+
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+function removeItem(id) {
+  delete cart[id];
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+function getSubtotal() {
+  return products.reduce((sum, p) => sum + Number(p.price) * Number(cart[p.id] || 0), 0);
+}
+
+function updateCartCount() {
+  const totalQty = Object.values(cart).reduce((a, b) => a + Number(b), 0);
+  document.getElementById("cartCount").innerText = totalQty;
+}
+
+// CATEGORY FILTER, STOCK FILTER & RENDER PRODUCTS
+function selectCategory(cat) {
+  selectedCategory = cat;
+  renderCategoryBar();
+  renderProducts();
+}
+
+function toggleInStockFilter() {
+  onlyInStock = !onlyInStock;
+  const btn = document.getElementById("inStockToggleBtn");
+  btn.innerText = onlyInStock ? "In Stock Only: ON" : "In Stock Only: OFF";
+  btn.classList.toggle("active-pill", onlyInStock);
+  btn.classList.toggle("ghost-pill", !onlyInStock);
+  renderProducts();
+}
+
+function renderCategoryBar() {
+  const bar = document.getElementById("categoryFilterBar");
+  const categories = ["All", ...new Set(products.map(p => String(p.category || "General").trim()).filter(Boolean))];
+  if (!categories.includes(selectedCategory)) {
+    selectedCategory = "All";
+  }
+
+  bar.innerHTML = categories.map(cat => {
+    const active = selectedCategory === cat;
+    return `
+      <button class="${active ? "" : "ghost-pill"}" onclick="selectCategory('${escapeHTML(cat)}')">
+        ${cat === "All" ? "All Items" : `${getCategoryIcon(cat)} ${escapeHTML(cat)}`}
+      </button>
+    `;
+  }).join("");
+}
+
+function renderProducts() {
+  const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const filtered = products.filter(p => {
+    const nameMatch = String(p.name || "").toLowerCase().includes(query);
+    const cat = String(p.category || "General").trim();
+    const catMatch = selectedCategory === "All" || cat.toLowerCase() === selectedCategory.toLowerCase();
+    const stockMatch = !onlyInStock || Number(p.stock || 0) > 0;
+    return nameMatch && catMatch && stockMatch;
+  });
+
+  if (!filtered.length) {
+    document.getElementById("products").innerHTML = `<div class="panel">No matching products found.</div>`;
+    return;
+  }
+
+  document.getElementById("products").innerHTML = filtered.map(p => {
+    const stockNum = Number(p.stock || 0);
+    const inStock = stockNum > 0;
+    const catRaw = p.category || "General";
+    const catLabel = escapeHTML(catRaw);
+
+    let stockClass = "stock-ok";
+    let stockLabel = `In Stock (${stockNum})`;
+    if (!inStock) {
+      stockClass = "stock-out";
+      stockLabel = "Out of Stock";
+    } else if (stockNum <= 5) {
+      stockClass = "stock-low";
+      stockLabel = `Hurry! Only ${stockNum} left`;
+    }
+
+    const mediaHtml = p.image && p.image !== "no-image"
+      ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.style.display='none'">`
+      : `
+        <div class="product-placeholder">
+          <span class="ph-icon">${getCategoryIcon(catRaw)}</span>
+          <span class="ph-cat">${catLabel}</span>
+        </div>
+      `;
+
+    return `
+      <div class="product">
+        <div>
+          ${mediaHtml}
+          <div class="product-meta-top">
+            <span class="cat-tag">${catLabel}</span>
+          </div>
+          <h3>${escapeHTML(p.name)}</h3>
+          <p class="price">${formatPrice(p.price)}</p>
+          <p class="stock-text ${stockClass}">${stockLabel}</p>
+        </div>
+        <button class="add-btn" onclick="addToCart('${escapeHTML(p.id)}')" ${inStock ? "" : "disabled"}>
+          ${inStock ? "+ Add to Cart" : "Out of Stock"}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+// RENDER CART
+function renderCart() {
+  sanitizeCartAgainstProducts();
+  const cartProducts = products.filter(p => Number(cart[p.id] || 0) > 0);
+  const noteEl = document.getElementById("cartDeliveryNote");
+
+  if (!cartProducts.length) {
+    document.getElementById("cartItems").innerText = "Your cart is empty";
+    noteEl.classList.add("hidden");
+    document.getElementById("cartSummary").innerHTML = renderSummaryHTML(0);
+    return;
+  }
+
+  document.getElementById("cartItems").innerHTML = cartProducts.map(p => `
+    <div class="panel">
+      <b>${escapeHTML(p.name)}</b> &mdash; ${formatPrice(p.price)}
+      <p>Quantity: ${Number(cart[p.id])}</p>
+      <button onclick="changeQty('${escapeHTML(p.id)}', -1)">-</button>
+      <button onclick="changeQty('${escapeHTML(p.id)}', 1)">+</button>
+      <button class="danger" onclick="removeItem('${escapeHTML(p.id)}')">Remove</button>
+    </div>
+  `).join("");
+
+  const subtotal = getSubtotal();
+  noteEl.classList.remove("hidden");
+  if (subtotal < FREE_DELIVERY_MIN) {
+    const remaining = FREE_DELIVERY_MIN - subtotal;
+    noteEl.innerHTML = `Add <b>${formatPrice(remaining)}</b> more to get <b>FREE Delivery</b> (otherwise ${formatPrice(DELIVERY_CHARGE)} delivery charge applies).`;
+  } else {
+    noteEl.innerHTML = `&#128666; Yay! You unlocked <b>FREE Delivery</b> on this order.`;
+  }
+
+  document.getElementById("cartSummary").innerHTML = renderSummaryHTML(subtotal);
+}
+
+// PLACE ORDER
+async function placeOrder() {
+  const name = document.getElementById("customerName").value.trim();
+  const mobile = document.getElementById("customerMobile").value.trim();
+  const pincode = document.getElementById("customerPincode").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const latVal = document.getElementById("deliveryLat").value.trim();
+  const lngVal = document.getElementById("deliveryLng").value.trim();
+  const areaInfo = document.getElementById("deliveryAreaInfo").value.trim();
+  const mapUrl = syncCheckoutMapPreview();
+  const btn = document.getElementById("placeOrderBtn");
+  const msg = document.getElementById("checkoutMessage");
+
+  if (!name || !/^[6-9][0-9]{9}$/.test(mobile) || !address) {
+    alert("Enter your name, valid 10-digit mobile number, and address");
+    return;
+  }
+
+  if (!address && (!latVal || !lngVal)) {
+    alert("Kripya 'Get My Live Location' se location lein ya apna delivery address likhein");
+    return;
+  }
+  const effectiveAddress = address || areaInfo || `GPS Location (${latVal}, ${lngVal})`;
+
+  if (Object.keys(cart).length === 0) {
+    alert("Cart is empty");
+    return;
+  }
+
+  const distRaw = document.getElementById("deliveryDistanceKm")?.value.trim();
+  const radiusFlag = document.getElementById("deliveryWithinRadius")?.value;
+  let locationLat = latVal ? Number(latVal) : null;
+  let locationLng = lngVal ? Number(lngVal) : null;
+  let distanceKm = distRaw ? Number(distRaw) : null;
+
+  if (locationLat != null && locationLng != null && !isNaN(locationLat) && !isNaN(locationLng)) {
+    const check = evaluateDeliveryRadius(locationLat, locationLng, "Delivery Location");
+    distanceKm = check.distanceKm;
+    if (!check.allowed) {
+      alert(`Delivery sirf ${DELIVERY_RADIUS_KM} km radius ke andar possible hai. Aapki location ${distanceKm} km door hai.`);
+      return;
+    }
+  } else if (radiusFlag === "false") {
+    alert(`Delivery sirf ${DELIVERY_RADIUS_KM} km radius ke andar possible hai.`);
+    return;
+  }
+
+  btn.disabled = true;
+  msg.innerText = "Placing order...";
+
+  try {
+    const order = await window.firebaseCreateOrder({
+      name,
+      mobile,
+      address: effectiveAddress,
+      pincode,
+      areaInfo,
+      locationLat,
+      locationLng,
+      distanceKm,
+      withinRadius: distanceKm != null ? distanceKm <= DELIVERY_RADIUS_KM : true,
+      mapUrl,
+      userId: currentUser && !currentUser.isAdmin ? currentUser.uid : null,
+      userEmail: currentUser && !currentUser.isAdmin ? currentUser.email : null,
+      cartSnapshot: { ...cart }
+    });
+
+    if (currentUser && !currentUser.isAdmin && window.firebaseSaveCustomerAddress) {
+      try {
+        await window.firebaseSaveCustomerAddress(currentUser.uid, { name, mobile, address, pincode });
+        currentUser.name = name;
+        currentUser.mobile = mobile;
+        currentUser.address = address;
+        currentUser.pincode = pincode;
+      } catch (e) {
+        console.warn("Could not save address:", e);
+      }
+    }
+
+    lastPlacedOrder = order;
+    cart = {};
+    saveCart();
+    updateCartCount();
+    await window.loadFirebaseProducts();
+
+    msg.innerText = "";
+
+    hideAll();
+    document.getElementById("orderSuccess").classList.remove("hidden");
+    document.getElementById("viewMyOrdersAfterPlace").classList.toggle(
+      "hidden",
+      !(currentUser && !currentUser.isAdmin)
+    );
+
+    const deliveryText = Number(order.deliveryCharge || 0) === 0
+      ? "FREE"
+      : formatPrice(order.deliveryCharge);
+
+    document.getElementById("orderConfirmation").innerHTML = `
+      <h3>Order placed successfully!</h3>
+      <p>Order ID: <b>${escapeHTML(order.id)}</b> <span class="small">(Tracking ke liye ise note kar lein)</span></p>
+      <p><b>Delivery Address:</b> ${escapeHTML(order.address)} &mdash; <b>Pin:</b> ${escapeHTML(order.pincode || "")}${order.distanceKm != null ? ` <span class="small">(${escapeHTML(order.distanceKm)} km)</span>` : ""}</p>
+      ${renderOrderMapLinkHTML(order, "Open Delivery Location in Google Maps")}
+      <p>Subtotal: ${formatPrice(order.subtotal ?? order.total)}</p>
+      <p>Delivery Charge: <b>${deliveryText}</b></p>
+      <p>Grand Total: <b>${formatPrice(order.total)}</b></p>
+      <p>Payment: Cash on Delivery</p>
+      <p>Status: <span class="badge">${escapeHTML(order.status)}</span></p>
+    `;
+  } catch (error) {
+    msg.innerText = "Order failed: " + error.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// STATUS PROGRESS BAR HELPER
+function renderStatusStepper(status) {
+  if (status === "Cancelled") {
+    return `<div class="tracker-steps"><span class="tracker-step cancelled">Order Cancelled</span></div>`;
+  }
+  const steps = ["Pending", "Accepted", "Packed", "Out for Delivery", "Delivered"];
+  const activeIndex = steps.indexOf(status);
+
+  return `
+    <div class="tracker-steps">
+      ${steps.map((step, idx) => `
+        <span class="tracker-step ${idx <= activeIndex ? "done" : ""}">${step}</span>
+      `).join("")}
+    </div>
+  `;
+}
+
+// ORDER STATUS FILTER & CUSTOMER MY ORDERS
+function selectOrderStatusFilter(status) {
+  selectedOrderStatusFilter = status;
+  renderOrderStatusFilterBar();
+  renderCustomerOrdersList();
+}
+
+function renderOrderStatusFilterBar() {
+  const bar = document.getElementById("orderStatusFilterBar");
+  const statuses = ["All", "Pending", "Accepted", "Packed", "Out for Delivery", "Delivered", "Cancelled"];
+  bar.innerHTML = statuses.map(st => `
+    <button class="${selectedOrderStatusFilter === st ? "" : "ghost-pill"}" onclick="selectOrderStatusFilter('${escapeHTML(st)}')">
+      ${escapeHTML(st)}
+    </button>
+  `).join("");
+}
+
+async function cancelCustomerOrder(orderId) {
+  if (!currentUser) return;
+  const order = customerOrders.find(o => String(o.id) === String(orderId));
+  if (!order) return;
+
+  if (!["Pending", "Accepted"].includes(order.status)) {
+    alert("Yeh order ab cancel nahi kiya ja sakta.");
+    return;
+  }
+
+  if (!confirm(`Kya aap Order ${orderId} cancel karna chahte hain?`)) return;
+
+  try {
+    await window.firebaseCancelCustomerOrder(orderId, currentUser.uid);
+    alert("Order cancel ho gaya hai aur stock wapas add kar diya gaya hai.");
+    await window.loadFirebaseProducts();
+  } catch (error) {
+    alert("Order cancel nahi ho paya: " + error.message);
+  }
+}
+
+function renderCustomerOrdersList() {
+  const listEl = document.getElementById("customerOrdersList");
+  const filtered = selectedOrderStatusFilter === "All"
+    ? customerOrders
+    : customerOrders.filter(o => o.status === selectedOrderStatusFilter);
+
+  if (!filtered.length) {
+    listEl.innerText = selectedOrderStatusFilter === "All"
+      ? "Aapne abhi tak koi order place nahi kiya hai."
+      : `"${selectedOrderStatusFilter}" status mein koi order nahi hai.`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(o => {
+    const itemsHtml = (o.items || [])
+      .map(i => `<li>${escapeHTML(i.name)} &times; ${Number(i.qty)} &mdash; ${formatPrice(i.price * i.qty)}</li>`)
+      .join("");
+    const delCharge = Number(o.deliveryCharge || 0);
+    const canCancel = ["Pending", "Accepted"].includes(o.status);
+    const cancelledText = o.status === "Cancelled" && o.cancelledAt
+      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
+      : "";
+    const pinPart = o.pincode ? ` (Pin: <b>${escapeHTML(o.pincode)}</b>)` : "";
+
+    return `
+      <div class="panel" style="background:#f9fcf9;">
+        <h3>Order ID: ${escapeHTML(o.id)}</h3>
+        <p class="small">Date: ${escapeHTML(o.date || "")}</p>
+        ${renderStatusStepper(o.status)}
+        <p><b>Current Status:</b> <span class="badge ${o.status === "Cancelled" ? "cancelled" : o.status === "Delivered" ? "delivered" : ""}">${escapeHTML(o.status)}</span></p>
+        ${cancelledText}
+        <p><b>Delivery Address:</b> ${escapeHTML(o.address)}${pinPart}</p>
+        ${renderOrderMapLinkHTML(o, "Track Location on Google Maps")}
+        <ul>${itemsHtml}</ul>
+        <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
+        <p><b>Total Paid:</b> ${formatPrice(o.total)} (${escapeHTML(o.payment || "Cash on Delivery")})</p>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print Bill</button>
+        ${canCancel ? `<button class="danger" onclick="cancelCustomerOrder('${escapeHTML(o.id)}')">Cancel Order</button>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function startCustomerOrdersLive() {
+  if (!currentUser) return;
+  const listEl = document.getElementById("customerOrdersList");
+  listEl.innerText = "Loading your orders...";
+
+  if (typeof unsubscribeCustomerOrders === "function") {
+    unsubscribeCustomerOrders();
+  }
+
+  if (window.firebaseSubscribeCustomerOrders) {
+    unsubscribeCustomerOrders = window.firebaseSubscribeCustomerOrders(
+      currentUser.uid,
+      (list) => {
+        customerOrders = list;
+        renderCustomerOrdersList();
+      },
+      (error) => {
+        listEl.innerText = "Orders load nahi ho paye: " + error.message;
+      }
+    );
+  }
+}
+
+async function refreshCustomerOrders() {
+  if (!currentUser) return;
+  startCustomerOrdersLive();
+}
+
+// PUBLIC ORDER TRACKING
+async function handleTrackOrder() {
+  const orderId = document.getElementById("trackOrderId").value.trim();
+  const mobile = document.getElementById("trackMobile").value.trim();
+  const resultEl = document.getElementById("trackResult");
+
+  if (!orderId || !/^[6-9][0-9]{9}$/.test(mobile)) {
+    resultEl.innerHTML = `<p class="small" style="color:#b52b2b;">Sahi Order ID aur 10-digit mobile number daalein.</p>`;
+    return;
+  }
+
+  resultEl.innerHTML = `<p class="small">Status check ho raha hai...</p>`;
+
+  try {
+    const order = await window.firebaseGetOrderForTracking(orderId, mobile);
+    trackedOrder = order;
+    if (!order) {
+      resultEl.innerHTML = `<p class="small" style="color:#b52b2b;">Is Order ID aur mobile number ke saath koi order nahi mila.</p>`;
+      return;
+    }
+
+    const itemsHtml = (order.items || [])
+      .map(i => `<li>${escapeHTML(i.name)} &times; ${Number(i.qty)} (${formatPrice(i.price * i.qty)})</li>`)
+      .join("");
+    const delCharge = Number(order.deliveryCharge || 0);
+    const cancelledText = order.status === "Cancelled" && order.cancelledAt
+      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(order.cancelledAt))}</p>`
+      : "";
+    const pinPart = order.pincode ? ` (Pin: <b>${escapeHTML(order.pincode)}</b>)` : "";
+
+    resultEl.innerHTML = `
+      <div class="panel" style="background:#f9fcf9;">
+        <h3>Order ID: ${escapeHTML(order.id)}</h3>
+        <p class="small">Date: ${escapeHTML(order.date || "")}</p>
+        ${renderStatusStepper(order.status)}
+        <p><b>Status:</b> <span class="badge ${order.status === "Cancelled" ? "cancelled" : order.status === "Delivered" ? "delivered" : ""}">${escapeHTML(order.status)}</span></p>
+        ${cancelledText}
+        <p><b>Delivery Address:</b> ${escapeHTML(order.address || "")}${pinPart}</p>
+        ${renderOrderMapLinkHTML(order, "Track Delivery Location on Google Maps")}
+        <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
+        <p><b>Total:</b> ${formatPrice(order.total)} (${escapeHTML(order.payment || "Cash on Delivery")})</p>
+        <p><b>Items:</b></p>
+        <ul>${itemsHtml}</ul>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(order.id)}')">Print Bill</button>
+      </div>
+    `;
+  } catch (error) {
+    resultEl.innerHTML = `<p class="small" style="color:#b52b2b;">Error: ${escapeHTML(error.message)}</p>`;
+  }
+}
+
+// ADMIN PRODUCTS CRUD
+async function saveProduct() {
+  if (!currentUser || !currentUser.isAdmin) return;
+
+  const name = document.getElementById("productName").value.trim();
+  const category = (document.getElementById("productCategory").value || "General").trim();
+  const priceRaw = document.getElementById("productPrice").value;
+  const stockRaw = document.getElementById("productStock").value;
+  const image = getEffectiveProductImage();
+  const message = document.getElementById("productMessage");
+  const button = document.getElementById("saveProductButton");
+
+  const price = Number(priceRaw);
+  const stock = Number(stockRaw);
+
+  if (!name || priceRaw === "" || stockRaw === "" || isNaN(price) || isNaN(stock) || price <= 0 || stock < 0) {
+    alert("Enter valid product details");
+    return;
+  }
+
+  button.disabled = true;
+  message.innerText = "Saving product...";
+
+  try {
+    const product = { name, category, price, stock, image, active: true };
+    if (editingId !== null) {
+      await window.firebaseSaveProduct(editingId, product);
+    } else {
+      await window.firebaseAddProduct(product);
+    }
+
+    message.innerText = "Product saved successfully!";
+    clearForm();
+    await window.loadFirebaseProducts();
+    renderAdminProducts();
+  } catch (error) {
+    message.innerText = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function editProduct(id) {
+  if (!currentUser || !currentUser.isAdmin) return;
+  const p = products.find(x => String(x.id) === String(id));
+  if (!p) return;
+
+  editingId = id;
+  document.getElementById("productName").value = p.name;
+  const catSelect = document.getElementById("productCategory");
+  const existingCat = p.category || "General";
+  if (![...catSelect.options].some(opt => opt.value === existingCat)) {
+    const opt = document.createElement("option");
+    opt.value = existingCat;
+    opt.textContent = existingCat;
+    catSelect.appendChild(opt);
+  }
+  catSelect.value = existingCat;
+  document.getElementById("productPrice").value = p.price;
+  document.getElementById("productStock").value = p.stock;
+  const existingImg = p.image || "";
+  if (existingImg.startsWith("data:image/")) {
+    uploadedProductImageData = existingImg;
+    document.getElementById("productImage").value = "";
+    document.getElementById("productImage").placeholder = `Existing uploaded photo (~${Math.round(existingImg.length / 1024)} KB) — ya naya URL daalein`;
+  } else {
+    uploadedProductImageData = "";
+    document.getElementById("productImage").value = existingImg;
+    document.getElementById("productImage").placeholder = "Ya Product Image URL paste karein (optional)";
+  }
+  const fileInput = document.getElementById("productImageFile");
+  if (fileInput) fileInput.value = "";
+  setImagePreview(existingImg);
+  document.getElementById("productMessage").innerText = "Editing: " + p.name;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function deleteProduct(id) {
+  if (!currentUser || !currentUser.isAdmin) return;
+  if (!confirm("Delete this product?")) return;
+
+  try {
+    await window.firebaseDeleteProduct(id);
+    if (String(editingId) === String(id)) clearForm();
+    delete cart[id];
+    saveCart();
+    await window.loadFirebaseProducts();
+    renderAdminProducts();
+    renderProducts();
+    updateCartCount();
+  } catch (error) {
+    alert("Delete failed: " + error.message);
+  }
+}
+
+function clearForm() {
+  editingId = null;
+  uploadedProductImageData = "";
+  ["productName", "productPrice", "productStock", "productImage"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("productImage").placeholder = "Ya Product Image URL paste karein (optional)";
+  const fileInput = document.getElementById("productImageFile");
+  if (fileInput) fileInput.value = "";
+  setImagePreview("");
+  document.getElementById("productCategory").value = "General";
+  document.getElementById("productMessage").innerText = "";
+}
+
+function renderAdminProducts() {
+  if (!currentUser || !currentUser.isAdmin) return;
+  if (!products.length) {
+    document.getElementById("adminProducts").innerText = "No products";
+    return;
+  }
+
+  document.getElementById("adminProducts").innerHTML = products.map(p => `
+    <div class="panel">
+      <b>${escapeHTML(p.name)}</b> <span class="cat-tag">${escapeHTML(p.category || "General")}</span> &mdash; ${formatPrice(p.price)} &mdash; Stock: ${Number(p.stock)}
+      <br>
+      <button onclick="editProduct('${escapeHTML(p.id)}')">Edit</button>
+      <button class="danger" onclick="deleteProduct('${escapeHTML(p.id)}')">Delete</button>
+    </div>
+  `).join("");
+}
+
+// ADMIN ORDERS
+function startAdminOrdersLive() {
+  if (!currentUser || !currentUser.isAdmin) return;
+  document.getElementById("adminOrders").innerText = "Loading orders...";
+
+  if (typeof unsubscribeAdminOrders === "function") {
+    unsubscribeAdminOrders();
+  }
+
+  if (window.firebaseSubscribeAllOrders) {
+    unsubscribeAdminOrders = window.firebaseSubscribeAllOrders(
+      (list) => {
+        adminOrders = list;
+        renderAdminSalesStats();
+        renderAdminOrders();
+      },
+      (error) => {
+        document.getElementById("adminOrders").innerText = "Failed to load orders: " + error.message;
+      }
+    );
+  }
+}
+
+async function refreshAdminOrders() {
+  if (!currentUser || !currentUser.isAdmin) return;
+  startAdminOrdersLive();
+}
+
+function renderAdminOrders() {
+  if (!currentUser || !currentUser.isAdmin) return;
+  if (!adminOrders.length) {
+    document.getElementById("adminOrders").innerText = "No orders received yet";
+    return;
+  }
+
+  const statuses = ["Pending", "Accepted", "Packed", "Out for Delivery", "Delivered", "Cancelled"];
+
+  document.getElementById("adminOrders").innerHTML = adminOrders.map(o => {
+    const itemText = (o.items || []).map(i => `${escapeHTML(i.name)} &times; ${Number(i.qty)}`).join("<br>");
+    const options = statuses.map(s => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("");
+    const delCharge = Number(o.deliveryCharge || 0);
+    const cancelledText = o.status === "Cancelled" && o.cancelledAt
+      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
+      : "";
+    const pinPart = o.pincode ? ` (Pin: <b>${escapeHTML(o.pincode)}</b>)` : "";
+
+    return `
+      <div class="panel">
+        <h3>Order: ${escapeHTML(o.id)}</h3>
+        <p>Customer: ${escapeHTML(o.name)} ${o.userEmail ? `(${escapeHTML(o.userEmail)})` : "(Guest)"}</p>
+        <p>Mobile: ${escapeHTML(o.mobile)}</p>
+        <p>Address: ${escapeHTML(o.address)}${pinPart}${o.distanceKm != null ? ` &mdash; <b>Distance:</b> ${escapeHTML(o.distanceKm)} km` : ""}</p>
+        ${renderOrderMapLinkHTML(o, "Navigate Delivery in Google Maps")}
+        <p>Products:<br>${itemText}</p>
+        <p>Delivery Charge: ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
+        <p>Total: ${formatPrice(o.total)}</p>
+        <p>Payment: ${escapeHTML(o.payment || "Cash on Delivery")}</p>
+        <p>Date: ${escapeHTML(o.date || "")}</p>
+        ${cancelledText}
+        <label>Update Status:</label>
+        <select onchange="updateOrderStatus('${escapeHTML(o.id)}', this.value)">${options}</select>
+        <p>Current status: <b>${escapeHTML(o.status)}</b></p>
+        <button class="secondary" onclick="printOrderBill('${escapeHTML(o.id)}')">Print Bill</button>
+      </div>
+    `;
+  }).join("");
+}
+
+async function updateOrderStatus(id, status) {
+  if (!currentUser || !currentUser.isAdmin) return;
+  try {
+    await window.firebaseUpdateOrderStatus(id, status);
+    const order = adminOrders.find(o => String(o.id) === String(id));
+    if (order) order.status = status;
+    renderAdminSalesStats();
+  } catch (error) {
+    alert("Failed to update status: " + error.message);
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+window.setProductsFromFirebase = function(firebaseProducts) {
+  products = firebaseProducts;
+  sanitizeCartAgainstProducts();
+  renderCategoryBar();
+  renderProducts();
+  if (currentUser && currentUser.isAdmin) {
+    renderAdminSalesStats();
+    renderAdminProducts();
+  }
+  updateCartCount();
+};
+
+applyLogoEverywhere();
+refreshStoreRadiusLabels();
+updateCartCount();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getFirestore, collection, getDocs, getDoc, doc, setDoc, addDoc, deleteDoc, updateDoc, runTransaction, query, where, onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+  getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDY0DvO7QnannRzxO9LhtUFCD3UYXnfNQk",
+  authDomain: "greenleaf-grocery.firebaseapp.com",
+  projectId: "greenleaf-grocery",
+  storageBucket: "greenleaf-grocery.firebasestorage.app",
+  messagingSenderId: "508880649265",
+  appId: "1:508880649265:web:6b0f0aaf71140593526910",
+  measurementId: "G-SKJBKWZFN5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+async function getUserRoleProfile(user) {
+  const userSnap = await getDoc(doc(db, "users", user.uid));
+  const data = userSnap.exists() ? userSnap.data() : {};
+  const role = String(data.role || "customer").trim().toLowerCase();
+  return {
+    uid: user.uid,
+    email: user.email,
+    name: data.name || "",
+    mobile: data.mobile || "",
+    address: data.address || "",
+    pincode: data.pincode || "",
+    role,
+    isAdmin: role === "admin"
+  };
+}
+
+window.firebaseLoginWithRole = async function(email, password) {
+  const cred = await signInWithEmailAndPassword(auth, email, password);
+  return await getUserRoleProfile(cred.user);
+};
+
+window.firebaseLogout = () => signOut(auth);
+
+window.firebaseCustomerSignup = async function(email, password, name, mobile) {
+  const cred = await createUserWithEmailAndPassword(auth, email, password);
+  await setDoc(doc(db, "users", cred.user.uid), {
+    name,
+    mobile,
+    address: "",
+    pincode: "",
+    email,
+    role: "customer",
+    createdAt: new Date().toISOString()
+  });
+  return await getUserRoleProfile(cred.user);
+};
+
+window.firebaseSaveCustomerAddress = async function(uid, { name, mobile, address, pincode }) {
+  await updateDoc(doc(db, "users", String(uid)), { name, mobile, address, pincode: pincode || "" });
+};
+
+// PRODUCTS CRUD + REAL-TIME LISTENER
+window.loadFirebaseProducts = async function() {
+  const snap = await getDocs(collection(db, "products"));
+  const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  window.setProductsFromFirebase(list);
+  return list;
+};
+
+onSnapshot(collection(db, "products"), (snap) => {
+  const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  window.setProductsFromFirebase(list);
+}, (err) => {
+  console.error("Live products listener error:", err);
+});
+
+window.firebaseAddProduct = async function(product) {
+  await addDoc(collection(db, "products"), product);
+};
+
+window.firebaseSaveProduct = async function(id, product) {
+  await updateDoc(doc(db, "products", String(id)), product);
+};
+
+window.firebaseDeleteProduct = async function(id) {
+  await deleteDoc(doc(db, "products", String(id)));
+};
+
+// CREATE ORDER WITH ATOMIC STOCK DEDUCTION & DELIVERY CHARGE
+window.firebaseCreateOrder = async function({
+  name,
+  mobile,
+  address,
+  pincode,
+  areaInfo,
+  locationLat,
+  locationLng,
+  distanceKm,
+  withinRadius,
+  mapUrl,
+  userId,
+  userEmail,
+  cartSnapshot
+}) {
+  const orderId = "GL" + Date.now();
+  const orderRef = doc(db, "orders", orderId);
+
+  return await runTransaction(db, async (transaction) => {
+    const productIds = Object.keys(cartSnapshot);
+    const items = [];
+    let subtotal = 0;
+
+    const productReads = [];
+    for (const pid of productIds) {
+      const pRef = doc(db, "products", String(pid));
+      const pSnap = await transaction.get(pRef);
+      productReads.push({ pid, pRef, pSnap });
+    }
+
+    for (const { pid, pRef, pSnap } of productReads) {
+      if (!pSnap.exists()) {
+        throw new Error("Ek product ab available nahi hai.");
+      }
+      const pData = pSnap.data();
+      const qty = Number(cartSnapshot[pid]);
+      const currentStock = Number(pData.stock || 0);
+
+      if (qty > currentStock) {
+        throw new Error(`"${pData.name}" ka sirf ${currentStock} stock bacha hai.`);
+      }
+
+      transaction.update(pRef, { stock: currentStock - qty });
+      items.push({
+        id: pid,
+        name: pData.name,
+        price: Number(pData.price),
+        qty
+      });
+      subtotal += Number(pData.price) * qty;
+    }
+
+    const deliveryCharge = calculateDeliveryCharge(subtotal);
+    const total = subtotal + deliveryCharge;
+    const resolvedMapUrl = mapUrl || buildGoogleMapsSearchUrl([address, areaInfo, pincode].filter(Boolean).join(", "));
+
+    const orderData = {
+      id: orderId,
+      name,
+      mobile,
+      address,
+      pincode: pincode || "",
+      areaInfo: areaInfo || "",
+      locationLat: locationLat ?? null,
+      locationLng: locationLng ?? null,
+      distanceKm: distanceKm ?? null,
+      withinRadius: withinRadius ?? true,
+      mapUrl: resolvedMapUrl,
+      userId: userId || null,
+      userEmail: userEmail || null,
+      items,
+      subtotal,
+      deliveryCharge,
+      total,
+      payment: "Cash on Delivery",
+      status: "Pending",
+      createdAt: Date.now(),
+      date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+    };
+
+    transaction.set(orderRef, orderData);
+    return orderData;
+  });
+};
+
+// CUSTOMER MY ORDERS (LIVE)
+window.firebaseSubscribeCustomerOrders = function(uid, onData, onError) {
+  const q = query(collection(db, "orders"), where("userId", "==", uid));
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      onData(list);
+    },
+    (err) => {
+      if (onError) onError(err);
+    }
+  );
+};
+
+// CANCEL CUSTOMER ORDER & RESTORE STOCK
+window.firebaseCancelCustomerOrder = async function(orderId, uid) {
+  const orderRef = doc(db, "orders", String(orderId));
+
+  return await runTransaction(db, async (transaction) => {
+    const orderSnap = await transaction.get(orderRef);
+    if (!orderSnap.exists()) {
+      throw new Error("Order nahi mila.");
+    }
+
+    const orderData = orderSnap.data();
+    if (orderData.userId !== uid) {
+      throw new Error("Aapko is order ko cancel karne ki permission nahi hai.");
+    }
+
+    if (!["Pending", "Accepted"].includes(orderData.status)) {
+      throw new Error(`"${orderData.status}" status wale order ko cancel nahi kiya ja sakta.`);
+    }
+
+    const items = orderData.items || [];
+    const productReads = [];
+    for (const item of items) {
+      if (!item.id) continue;
+      const pRef = doc(db, "products", String(item.id));
+      const pSnap = await transaction.get(pRef);
+      productReads.push({ pRef, pSnap, qty: Number(item.qty || 0) });
+    }
+
+    for (const { pRef, pSnap, qty } of productReads) {
+      if (pSnap.exists() && qty > 0) {
+        const currentStock = Number(pSnap.data().stock || 0);
+        transaction.update(pRef, { stock: currentStock + qty });
+      }
+    }
+
+    transaction.update(orderRef, {
+      status: "Cancelled",
+      cancelledAt: Date.now()
+    });
+  });
+};
+
+// PUBLIC ORDER TRACKING
+window.firebaseGetOrderForTracking = async function(orderId, mobile) {
+  const snap = await getDoc(doc(db, "orders", orderId.trim()));
+  if (!snap.exists()) return null;
+  const data = snap.data();
+  if (String(data.mobile).trim() !== String(mobile).trim()) return null;
+  return { id: snap.id, ...data };
+};
+
+// ADMIN ORDERS (LIVE)
+window.firebaseSubscribeAllOrders = function(onData, onError) {
+  return onSnapshot(
+    collection(db, "orders"),
+    (snap) => {
+      const list = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      onData(list);
+    },
+    (err) => {
+      if (onError) onError(err);
+    }
+  );
+};
+
+window.firebaseUpdateOrderStatus = async function(orderId, status) {
+  const orderRef = doc(db, "orders", String(orderId));
+  await runTransaction(db, async (transaction) => {
+    const orderSnap = await transaction.get(orderRef);
+    if (!orderSnap.exists()) {
+      throw new Error("Order nahi mila.");
+    }
+    const orderData = orderSnap.data();
+    const prevStatus = orderData.status;
+    if (prevStatus === status) return;
+
+    const items = orderData.items || [];
+    const productReads = [];
+    for (const item of items) {
+      if (!item.id) continue;
+      const pRef = doc(db, "products", String(item.id));
+      const pSnap = await transaction.get(pRef);
+      productReads.push({ pRef, pSnap, qty: Number(item.qty || 0), name: item.name || "Product" });
+    }
+
+    if (status === "Cancelled" && prevStatus !== "Cancelled") {
+      for (const { pRef, pSnap, qty } of productReads) {
+        if (pSnap.exists() && qty > 0) {
+          const currentStock = Number(pSnap.data().stock || 0);
+          transaction.update(pRef, { stock: currentStock + qty });
+        }
+      }
+    } else if (prevStatus === "Cancelled" && status !== "Cancelled") {
+      for (const { pRef, pSnap, qty, name } of productReads) {
+        if (!pSnap.exists()) {
+          throw new Error(`"${name}" product ab maujood nahi hai.`);
+        }
+        const currentStock = Number(pSnap.data().stock || 0);
+        if (qty > currentStock) {
+          throw new Error(`"${name}" ka stock kam hai (${currentStock} available, ${qty} chahiye).`);
+        }
+        transaction.update(pRef, { stock: currentStock - qty });
+      }
+    }
+
+    const payload = { status };
+    if (status === "Cancelled") {
+      payload.cancelledAt = Date.now();
+    }
+    transaction.update(orderRef, payload);
+  });
+};
+
+// STORE LOCATION SETTINGS (Firestore: settings/store)
+const storeSettingsRef = doc(db, "settings", "store");
+
+window.firebaseSaveStoreLocation = async function({ lat, lng, radiusKm, address }) {
+  await setDoc(storeSettingsRef, {
+    lat: Number(lat),
+    lng: Number(lng),
+    radiusKm: Number(radiusKm),
+    address: address || "",
+    updatedAt: Date.now()
+  }, { merge: true });
+};
+
+onSnapshot(storeSettingsRef, (snap) => {
+  if (snap.exists() && window.setStoreLocationFromFirebase) {
+    window.setStoreLocationFromFirebase(snap.data());
+  }
+}, (err) => {
+  console.warn("Store settings listener error:", err);
+});
+
+// AUTH STATE LISTENER
+window.loadFirebaseProducts().catch((err) => console.error("Initial product load error:", err));
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    const profile = await getUserRoleProfile(user);
+    syncAuthUI(profile);
+  } else {
+    syncAuthUI(null);
+  }
+});
+</script>
+
+<footer class="site-footer">
+  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; 5 km Delivery Radius &bull; Cash on Delivery
+</footer>
+
+</body>
+</html>
